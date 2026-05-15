@@ -10,6 +10,8 @@ data/applications.xml
 
 # Node.js
 node-service/node_modules/
+client/node_modules/
+client/dist/
 
 # OS / editor
 .DS_Store
