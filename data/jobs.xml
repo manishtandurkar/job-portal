@@ -51,4 +51,357 @@
     <description>PixelMind is looking for a talented UX/UI Designer to create beautiful, user-centered designs for our diverse client portfolio. You will collaborate with product managers and developers to translate requirements into intuitive interfaces. Requirements: Portfolio demonstrating strong UX/UI design skills. Proficiency in Figma or Adobe XD. Understanding of user research methods and usability testing. Experience with design systems. 2+ years of professional design experience.</description>
     <posted_date>2026-05-10</posted_date>
   </job>
+
+  <!-- ── India Jobs ── -->
+
+  <job>
+    <id>6</id>
+    <title>Software Development Engineer II</title>
+    <company>Flipkart</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>2200000</salary>
+    <description>Flipkart is hiring a Software Development Engineer II to build and scale systems that power India's largest e-commerce platform. You will own significant components, drive design discussions, and mentor junior engineers. Requirements: 3-6 years of experience in Java, Go, or Python. Strong fundamentals in data structures, algorithms, and system design. Experience with distributed systems and high-availability architectures. Familiarity with Kafka, Cassandra, or similar technologies. B.Tech/M.Tech in Computer Science preferred. CTC up to 22 LPA.</description>
+    <posted_date>2026-05-01</posted_date>
+  </job>
+  <job>
+    <id>7</id>
+    <title>Data Scientist</title>
+    <company>Razorpay</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>1800000</salary>
+    <description>Razorpay is looking for a Data Scientist to build fraud detection, credit risk, and payment intelligence models. You will work on petabytes of transaction data to develop ML models that directly impact revenue and security. Requirements: 2+ years in applied machine learning. Proficiency in Python, Scikit-learn, XGBoost, and TensorFlow or PyTorch. Experience with SQL and Spark for large-scale data processing. Strong statistical background. Prior fintech experience is a plus. CTC up to 18 LPA.</description>
+    <posted_date>2026-05-02</posted_date>
+  </job>
+  <job>
+    <id>8</id>
+    <title>Senior DevOps Engineer</title>
+    <company>Infosys</company>
+    <location>Hyderabad, Telangana</location>
+    <type>Full-time</type>
+    <salary>1600000</salary>
+    <description>Infosys is seeking a Senior DevOps Engineer to modernize CI/CD pipelines and cloud infrastructure for enterprise clients. You will lead automation initiatives and implement SRE best practices. Requirements: 5+ years of DevOps experience. Hands-on with Kubernetes, Helm, Terraform, and Ansible. Experience with AWS or Azure cloud services. Proficiency in Python or Bash scripting. Knowledge of monitoring tools like Prometheus, Grafana, and ELK stack. CTC up to 16 LPA.</description>
+    <posted_date>2026-05-02</posted_date>
+  </job>
+  <job>
+    <id>9</id>
+    <title>Product Manager</title>
+    <company>Swiggy</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>2500000</salary>
+    <description>Swiggy is hiring a Product Manager to own the consumer discovery and search experience on its food delivery platform. You will define product vision, run A/B experiments, and work with design and engineering to ship impactful features. Requirements: 3-7 years of product management experience at a tech or consumer internet company. Strong analytical skills and comfort with SQL and product metrics. Excellent written and verbal communication. MBA from a top institution preferred. Experience with growth or marketplace products is a big plus. CTC up to 25 LPA.</description>
+    <posted_date>2026-05-03</posted_date>
+  </job>
+  <job>
+    <id>10</id>
+    <title>Android Developer</title>
+    <company>Paytm</company>
+    <location>Noida, Uttar Pradesh</location>
+    <type>Full-time</type>
+    <salary>1400000</salary>
+    <description>Paytm is looking for an Android Developer to build features for its super app used by hundreds of millions of Indians. You will own end-to-end feature delivery from design to deployment. Requirements: 2-5 years of Android development experience in Kotlin or Java. Strong understanding of Android SDK, Jetpack components, and Material Design. Experience with REST APIs and third-party SDK integrations. Knowledge of unit testing and CI/CD for mobile. Prior experience in fintech or consumer apps is preferred. CTC up to 14 LPA.</description>
+    <posted_date>2026-05-03</posted_date>
+  </job>
+  <job>
+    <id>11</id>
+    <title>Full Stack Developer</title>
+    <company>Zoho Corporation</company>
+    <location>Chennai, Tamil Nadu</location>
+    <type>Full-time</type>
+    <salary>1200000</salary>
+    <description>Zoho is hiring a Full Stack Developer to work on its suite of 50+ SaaS products used by over 100 million users worldwide. You will build features end-to-end across the web stack. Requirements: 2-4 years of full-stack development experience. Proficiency in Java or Python on the backend and React or Vue.js on the frontend. Experience with MySQL or PostgreSQL. Good understanding of REST API design. Self-driven and able to work in a fast-paced product environment. CTC up to 12 LPA.</description>
+    <posted_date>2026-05-04</posted_date>
+  </job>
+  <job>
+    <id>12</id>
+    <title>Machine Learning Engineer</title>
+    <company>NVIDIA India</company>
+    <location>Pune, Maharashtra</location>
+    <type>Full-time</type>
+    <salary>3000000</salary>
+    <description>NVIDIA India is hiring a Machine Learning Engineer to develop deep learning solutions for autonomous vehicles and AI infrastructure. You will work on cutting-edge GPU-accelerated training pipelines. Requirements: 3+ years of ML engineering experience. Expertise in PyTorch or TensorFlow. Experience with CUDA programming is a strong plus. Solid understanding of computer vision or NLP. Proficiency in Python and C++. Strong background in linear algebra, calculus, and probability. CTC up to 30 LPA.</description>
+    <posted_date>2026-05-04</posted_date>
+  </job>
+  <job>
+    <id>13</id>
+    <title>iOS Developer</title>
+    <company>Cred</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>1900000</salary>
+    <description>Cred is looking for an iOS Developer to craft delightful experiences for its premium fintech app. You will be responsible for building and maintaining high-quality iOS applications. Requirements: 3+ years of iOS development using Swift. Strong knowledge of UIKit and SwiftUI. Experience with Core Data, Keychain, and security best practices. Familiarity with Combine or RxSwift. A passion for clean UI and smooth performance. Prior experience in a design-driven consumer product is highly valued. CTC up to 19 LPA.</description>
+    <posted_date>2026-05-05</posted_date>
+  </job>
+  <job>
+    <id>14</id>
+    <title>Backend Engineer (Node.js)</title>
+    <company>Meesho</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>1700000</salary>
+    <description>Meesho is hiring a Backend Engineer to build the infrastructure powering India's largest social commerce platform with 150 million+ users. You will design APIs and services that handle massive scale. Requirements: 2-5 years of backend engineering experience. Strong proficiency in Node.js and TypeScript. Experience with microservices, event-driven architecture, and message queues (Kafka or RabbitMQ). Familiarity with PostgreSQL and Redis. Experience with AWS is preferred. CTC up to 17 LPA.</description>
+    <posted_date>2026-05-05</posted_date>
+  </job>
+  <job>
+    <id>15</id>
+    <title>Cloud Architect</title>
+    <company>Wipro</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>2800000</salary>
+    <description>Wipro is seeking a Cloud Architect to lead cloud transformation engagements for Fortune 500 clients. You will design secure, scalable multi-cloud solutions and guide implementation teams. Requirements: 8+ years of IT experience with 4+ years in cloud architecture. AWS Solutions Architect Professional or Azure Solutions Architect Expert certification required. Deep expertise in cloud security, networking, and cost optimization. Experience with Infrastructure as Code (Terraform, CloudFormation). Excellent client-facing communication skills. CTC up to 28 LPA.</description>
+    <posted_date>2026-05-06</posted_date>
+  </job>
+  <job>
+    <id>16</id>
+    <title>Quantitative Analyst</title>
+    <company>Zerodha</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>2000000</salary>
+    <description>Zerodha is hiring a Quantitative Analyst to develop and backtest algorithmic trading strategies. You will analyse market microstructure, build risk models, and improve execution algorithms. Requirements: Strong background in mathematics, statistics, or financial engineering. Proficiency in Python and familiarity with NumPy, Pandas, and backtesting libraries. Understanding of Indian equity and derivatives markets. Experience with time series analysis. Prior experience in quantitative finance or a top academic research background preferred. CTC up to 20 LPA.</description>
+    <posted_date>2026-05-06</posted_date>
+  </job>
+  <job>
+    <id>17</id>
+    <title>Site Reliability Engineer</title>
+    <company>PhonePe</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>2100000</salary>
+    <description>PhonePe is looking for an SRE to ensure the reliability, scalability, and performance of one of India's largest payments platforms processing billions of transactions. Requirements: 3-6 years of SRE or infrastructure engineering experience. Strong knowledge of Linux, networking, and distributed systems. Hands-on with Kubernetes, Helm, Prometheus, and Grafana. Experience with incident management and on-call rotations. Programming ability in Python or Go. Passion for high availability and blameless postmortems. CTC up to 21 LPA.</description>
+    <posted_date>2026-05-07</posted_date>
+  </job>
+  <job>
+    <id>18</id>
+    <title>Content Strategist</title>
+    <company>BYJU'S</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>900000</salary>
+    <description>BYJU'S is seeking a Content Strategist to create engaging educational content for K-12 students across Math, Science, and English. You will work with subject matter experts and video producers to deliver India's best learning experience. Requirements: 2+ years of content development or curriculum design experience. Excellent command of written English. Understanding of pedagogy and learning science. Ability to simplify complex concepts for young learners. Experience with e-learning tools or LMS platforms is a plus. CTC up to 9 LPA.</description>
+    <posted_date>2026-05-07</posted_date>
+  </job>
+  <job>
+    <id>19</id>
+    <title>React Native Developer</title>
+    <company>Groww</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>1600000</salary>
+    <description>Groww is hiring a React Native Developer to build and improve its investment app used by 10 million+ retail investors. You will own cross-platform mobile features from concept to production. Requirements: 2-4 years of React Native development experience. Strong JavaScript and TypeScript skills. Experience with Redux or Zustand for state management. Familiarity with native Android and iOS modules. Understanding of performance optimisation for mobile apps. Prior experience in fintech apps is an advantage. CTC up to 16 LPA.</description>
+    <posted_date>2026-05-08</posted_date>
+  </job>
+  <job>
+    <id>20</id>
+    <title>Cybersecurity Analyst</title>
+    <company>HCL Technologies</company>
+    <location>Noida, Uttar Pradesh</location>
+    <type>Full-time</type>
+    <salary>1300000</salary>
+    <description>HCL Technologies is looking for a Cybersecurity Analyst to protect client infrastructure from evolving threats. You will conduct vulnerability assessments, monitor SOC alerts, and respond to security incidents. Requirements: 2-5 years in information security. CEH, OSCP, or CompTIA Security+ certification preferred. Experience with SIEM tools (Splunk, QRadar). Knowledge of OWASP Top 10 and penetration testing methodologies. Familiarity with cloud security on AWS or Azure. Strong analytical and reporting skills. CTC up to 13 LPA.</description>
+    <posted_date>2026-05-08</posted_date>
+  </job>
+  <job>
+    <id>21</id>
+    <title>Embedded Systems Engineer</title>
+    <company>Ola Electric</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>1800000</salary>
+    <description>Ola Electric is hiring an Embedded Systems Engineer to develop firmware for its next-generation electric scooters and battery management systems. You will work on real-time systems and vehicle communication protocols. Requirements: 3-6 years of embedded software development experience. Proficiency in C and C++. Experience with RTOS, CAN bus, and automotive communication protocols. Knowledge of Li-ion battery management systems is a strong advantage. Familiarity with hardware debugging tools (oscilloscopes, logic analysers). CTC up to 18 LPA.</description>
+    <posted_date>2026-05-08</posted_date>
+  </job>
+  <job>
+    <id>22</id>
+    <title>Business Analyst</title>
+    <company>TCS</company>
+    <location>Mumbai, Maharashtra</location>
+    <type>Full-time</type>
+    <salary>1100000</salary>
+    <description>TCS is seeking a Business Analyst to bridge the gap between business stakeholders and technology teams for its BFSI clients. You will gather requirements, create functional specifications, and drive UAT. Requirements: 3-6 years of BA experience in banking or insurance. Strong documentation skills with proficiency in JIRA and Confluence. Experience with Agile and Waterfall methodologies. Ability to write user stories and BRDs. SQL knowledge for data validation. CBAP or ECBA certification is a plus. CTC up to 11 LPA.</description>
+    <posted_date>2026-05-09</posted_date>
+  </job>
+  <job>
+    <id>23</id>
+    <title>NLP Research Engineer</title>
+    <company>Sarvam AI</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>2600000</salary>
+    <description>Sarvam AI is hiring an NLP Research Engineer to build large language models and voice AI systems for Indian languages. You will work on pre-training, fine-tuning, and deployment of transformer-based models at scale. Requirements: M.Tech or PhD in Computer Science, AI, or Linguistics preferred. 2+ years of hands-on NLP or speech research experience. Strong proficiency in Python and PyTorch. Experience with Hugging Face, ONNX, or TensorRT. Publications in ACL, EMNLP, or Interspeech are a strong plus. CTC up to 26 LPA.</description>
+    <posted_date>2026-05-09</posted_date>
+  </job>
+  <job>
+    <id>24</id>
+    <title>Supply Chain Manager</title>
+    <company>BigBasket</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>1500000</salary>
+    <description>BigBasket is hiring a Supply Chain Manager to optimise procurement, inventory, and last-mile delivery operations for India's largest online grocery platform. You will manage vendor relationships and lead process improvement initiatives. Requirements: 4-8 years of supply chain or operations management experience. Strong analytical skills and proficiency in Excel and SQL. Experience with WMS or ERP systems. Background in grocery, FMCG, or e-commerce logistics. MBA is preferred. Ability to work in a high-growth, fast-paced environment. CTC up to 15 LPA.</description>
+    <posted_date>2026-05-09</posted_date>
+  </job>
+  <job>
+    <id>25</id>
+    <title>Java Backend Developer</title>
+    <company>Tech Mahindra</company>
+    <location>Pune, Maharashtra</location>
+    <type>Full-time</type>
+    <salary>1200000</salary>
+    <description>Tech Mahindra is looking for a Java Backend Developer for its telecom and enterprise service delivery projects. You will build microservices, integrate with third-party APIs, and optimise application performance. Requirements: 3-5 years of Java development experience. Strong knowledge of Spring Boot and Spring Cloud. Experience with REST and SOAP web services. Proficiency with MySQL or Oracle databases. Understanding of Docker and basic Kubernetes concepts. Good communication skills for client-facing roles. CTC up to 12 LPA.</description>
+    <posted_date>2026-05-10</posted_date>
+  </job>
+  <job>
+    <id>26</id>
+    <title>UI/UX Designer</title>
+    <company>Nykaa</company>
+    <location>Mumbai, Maharashtra</location>
+    <type>Full-time</type>
+    <salary>1300000</salary>
+    <description>Nykaa is seeking a UI/UX Designer to create delightful shopping experiences for millions of beauty and fashion consumers. You will own end-to-end design from user research to pixel-perfect handoffs. Requirements: 2-5 years of product design experience for mobile and web. Proficiency in Figma. Strong portfolio demonstrating UX thinking and visual craft. Experience conducting user interviews and usability tests. Knowledge of accessibility standards. Prior e-commerce or D2C brand experience is a big advantage. CTC up to 13 LPA.</description>
+    <posted_date>2026-05-10</posted_date>
+  </job>
+  <job>
+    <id>27</id>
+    <title>Data Engineer</title>
+    <company>MakeMyTrip</company>
+    <location>Gurugram, Haryana</location>
+    <type>Full-time</type>
+    <salary>1600000</salary>
+    <description>MakeMyTrip is hiring a Data Engineer to build and maintain robust data pipelines that power personalisation, pricing intelligence, and business reporting. You will work with petabyte-scale data infrastructure. Requirements: 3+ years of data engineering experience. Proficiency in Python and SQL. Hands-on with Apache Spark, Airflow, and dbt. Experience with cloud data warehouses (Redshift, BigQuery, or Snowflake). Strong understanding of data modelling and ETL best practices. Familiarity with streaming platforms like Kafka is a plus. CTC up to 16 LPA.</description>
+    <posted_date>2026-05-10</posted_date>
+  </job>
+  <job>
+    <id>28</id>
+    <title>QA Automation Engineer</title>
+    <company>Freshworks</company>
+    <location>Chennai, Tamil Nadu</location>
+    <type>Full-time</type>
+    <salary>1100000</salary>
+    <description>Freshworks is looking for a QA Automation Engineer to build a world-class test automation framework for its CRM and customer support SaaS products. You will ensure high quality for features shipped to millions of global users. Requirements: 2-5 years of QA engineering experience. Strong proficiency in Selenium, Playwright, or Cypress. Experience with Java or Python for test scripting. Knowledge of API testing with Postman or RestAssured. Familiarity with CI/CD pipelines (Jenkins, GitHub Actions). ISTQB certification is a plus. CTC up to 11 LPA.</description>
+    <posted_date>2026-05-11</posted_date>
+  </job>
+  <job>
+    <id>29</id>
+    <title>Senior Product Designer</title>
+    <company>Postman</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>2400000</salary>
+    <description>Postman is hiring a Senior Product Designer to shape the experience of its API development platform used by 30 million developers worldwide. You will work closely with PMs and engineers on complex developer tooling. Requirements: 4-8 years of product design experience, preferably in developer tools or B2B SaaS. Strong portfolio showing end-to-end design process. Expert-level Figma skills. Deep empathy for developer workflows and technical concepts. Experience running design sprints and facilitating workshops. CTC up to 24 LPA.</description>
+    <posted_date>2026-05-11</posted_date>
+  </job>
+  <job>
+    <id>30</id>
+    <title>Network Engineer</title>
+    <company>Jio Platforms</company>
+    <location>Mumbai, Maharashtra</location>
+    <type>Full-time</type>
+    <salary>1200000</salary>
+    <description>Jio Platforms is hiring a Network Engineer to design and manage the backbone infrastructure supporting India's largest telecom network. You will work on 5G rollout and core network optimisation projects. Requirements: 3-5 years of network engineering experience. Strong knowledge of TCP/IP, BGP, OSPF, and MPLS. Hands-on experience with Cisco, Juniper, or Nokia equipment. Familiarity with SDN and NFV technologies. CCNP or equivalent certification preferred. Ability to work in a 24/7 NOC environment when required. CTC up to 12 LPA.</description>
+    <posted_date>2026-05-11</posted_date>
+  </job>
+  <job>
+    <id>31</id>
+    <title>Insurance Tech Developer</title>
+    <company>Policybazaar</company>
+    <location>Gurugram, Haryana</location>
+    <type>Full-time</type>
+    <salary>1400000</salary>
+    <description>Policybazaar is looking for a Software Developer to build digital insurance distribution and claims processing systems. You will work on high-traffic consumer-facing platforms and internal workflow automation tools. Requirements: 2-4 years of full-stack development experience. Proficiency in Java or Node.js on the backend and React on the frontend. Experience with MySQL and Redis. Understanding of insurance or BFSI domain workflows is a strong advantage. Good grasp of security practices for handling sensitive financial data. CTC up to 14 LPA.</description>
+    <posted_date>2026-05-12</posted_date>
+  </job>
+  <job>
+    <id>32</id>
+    <title>Flutter Developer</title>
+    <company>Urban Company</company>
+    <location>Gurugram, Haryana</location>
+    <type>Full-time</type>
+    <salary>1500000</salary>
+    <description>Urban Company is hiring a Flutter Developer to build and maintain its home services app connecting millions of customers with professional service providers. You will work on a high-quality cross-platform mobile product. Requirements: 2-4 years of Flutter development experience. Strong Dart proficiency. Experience with state management (BLoC or Provider). Familiarity with REST API integration and local data storage. Knowledge of app performance profiling and optimisation. Prior experience with marketplace or hyperlocal apps is preferred. CTC up to 15 LPA.</description>
+    <posted_date>2026-05-12</posted_date>
+  </job>
+  <job>
+    <id>33</id>
+    <title>Blockchain Developer</title>
+    <company>CoinDCX</company>
+    <location>Mumbai, Maharashtra</location>
+    <type>Full-time</type>
+    <salary>2000000</salary>
+    <description>CoinDCX is hiring a Blockchain Developer to build smart contracts and Web3 infrastructure for India's leading crypto exchange. You will work on DeFi integrations, wallet solutions, and on-chain analytics. Requirements: 2+ years of blockchain development experience. Proficiency in Solidity for Ethereum-based smart contracts. Experience with Hardhat or Truffle for testing and deployment. Understanding of ERC-20, ERC-721, and DeFi protocols. Familiarity with Web3.js or Ethers.js. Knowledge of Layer 2 solutions (Polygon, Arbitrum) is a plus. CTC up to 20 LPA.</description>
+    <posted_date>2026-05-12</posted_date>
+  </job>
+  <job>
+    <id>34</id>
+    <title>Technical Writer</title>
+    <company>BrowserStack</company>
+    <location>Mumbai, Maharashtra</location>
+    <type>Full-time</type>
+    <salary>1000000</salary>
+    <description>BrowserStack is seeking a Technical Writer to create world-class documentation for its software testing platform used by over 50,000 global companies including Microsoft, Twitter, and Spotify. You will own API references, tutorials, and integration guides. Requirements: 2-4 years of technical writing experience for software products. Ability to understand and explain complex developer concepts clearly. Experience with Markdown, Git, and static site generators (Docusaurus, MkDocs). Familiarity with REST APIs and SDK documentation. Strong command of English. CTC up to 10 LPA.</description>
+    <posted_date>2026-05-12</posted_date>
+  </job>
+  <job>
+    <id>35</id>
+    <title>Performance Marketing Manager</title>
+    <company>Zomato</company>
+    <location>Gurugram, Haryana</location>
+    <type>Full-time</type>
+    <salary>1700000</salary>
+    <description>Zomato is hiring a Performance Marketing Manager to drive user acquisition and retention campaigns across Google, Meta, and programmatic channels. You will manage multi-crore budgets and optimise for CAC and LTV. Requirements: 3-6 years of digital performance marketing experience. Hands-on expertise with Google Ads, Meta Ads Manager, and attribution tools (AppsFlyer or Adjust). Strong SQL skills for campaign analysis. Experience running experiments and interpreting A/B test results. Prior experience in a consumer internet startup at scale is strongly preferred. CTC up to 17 LPA.</description>
+    <posted_date>2026-05-13</posted_date>
+  </job>
+  <job>
+    <id>36</id>
+    <title>Golang Backend Engineer</title>
+    <company>Juspay</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>1900000</salary>
+    <description>Juspay is hiring a Golang Backend Engineer to build the payment orchestration layer that processes billions of transactions for clients like Amazon, Swiggy, and IRCTC. You will work on ultra-low latency, fault-tolerant distributed systems. Requirements: 2-5 years of backend engineering experience with Go or Haskell. Strong understanding of concurrency, goroutines, and gRPC. Experience with PostgreSQL, Redis, and event-driven architectures. Knowledge of PCI-DSS compliance requirements is a plus. Passion for building mission-critical financial infrastructure. CTC up to 19 LPA.</description>
+    <posted_date>2026-05-13</posted_date>
+  </job>
+  <job>
+    <id>37</id>
+    <title>Computer Vision Engineer</title>
+    <company>Lenskart</company>
+    <location>New Delhi, Delhi</location>
+    <type>Full-time</type>
+    <salary>2000000</salary>
+    <description>Lenskart is hiring a Computer Vision Engineer to build its industry-leading virtual try-on and face shape detection technology. You will develop and deploy deep learning models for real-time AR experiences on mobile. Requirements: 2-4 years of computer vision or deep learning experience. Proficiency in Python, OpenCV, and PyTorch. Experience with face detection, landmark detection, or 3D rendering. Familiarity with model optimisation for mobile deployment (TFLite, CoreML). Prior work on AR/VR or avatar technologies is a strong plus. CTC up to 20 LPA.</description>
+    <posted_date>2026-05-13</posted_date>
+  </job>
+  <job>
+    <id>38</id>
+    <title>SAP Consultant (FICO)</title>
+    <company>Accenture India</company>
+    <location>Hyderabad, Telangana</location>
+    <type>Full-time</type>
+    <salary>1400000</salary>
+    <description>Accenture India is seeking an SAP FICO Consultant to implement and support SAP Finance and Controlling modules for large enterprise clients in manufacturing and retail sectors. You will lead blueprint workshops, configuration, and go-live support. Requirements: 4-7 years of SAP FICO implementation experience. Expertise in General Ledger, Accounts Payable, Accounts Receivable, and Cost Centre Accounting. SAP S/4HANA experience is highly preferred. Strong client communication and documentation skills. Willingness to travel for client engagements. CTC up to 14 LPA.</description>
+    <posted_date>2026-05-13</posted_date>
+  </job>
+  <job>
+    <id>39</id>
+    <title>Sports Data Analyst</title>
+    <company>Dream11</company>
+    <location>Mumbai, Maharashtra</location>
+    <type>Full-time</type>
+    <salary>1500000</salary>
+    <description>Dream11 is hiring a Sports Data Analyst to generate actionable player performance insights and real-time match analytics for India's largest fantasy sports platform. You will build models that power player recommendations and pricing. Requirements: 2-4 years of data analytics experience. Strong SQL and Python skills. Deep passion and knowledge of cricket, football, or kabaddi. Experience with statistical modelling and predictive analytics. Familiarity with data visualisation tools (Tableau or Looker). Exposure to real-time data pipelines is a plus. CTC up to 15 LPA.</description>
+    <posted_date>2026-05-14</posted_date>
+  </job>
+  <job>
+    <id>40</id>
+    <title>DevOps / Platform Engineer</title>
+    <company>InMobi</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>1800000</salary>
+    <description>InMobi is seeking a Platform Engineer to build and maintain the internal developer platform powering one of the world's largest mobile advertising networks. You will improve developer experience, build self-service tooling, and manage multi-region Kubernetes clusters. Requirements: 3-6 years of platform or DevOps engineering experience. Strong Kubernetes and Helm expertise. Experience with Istio or similar service mesh. Proficiency in Go or Python for tooling. Hands-on with Terraform and cloud cost optimisation. Experience with platform engineering (Internal Developer Platform concepts) is highly valued. CTC up to 18 LPA.</description>
+    <posted_date>2026-05-14</posted_date>
+  </job>
 </jobs>
