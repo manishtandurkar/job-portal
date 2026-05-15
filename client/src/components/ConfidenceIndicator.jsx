@@ -3,7 +3,7 @@ export default function ConfidenceIndicator({ confidence, label }) {
   return (
     <span className={`confidence-indicator confidence-${confidence}`}>
       <span className="confidence-dot" />
-      <span>{label}: {confidence}</span>
+      <span>{confidence === 'high' ? 'auto-filled' : confidence === 'medium' ? 'detected' : 'low confidence'}</span>
     </span>
   )
 }

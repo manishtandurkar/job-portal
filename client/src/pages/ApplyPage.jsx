@@ -27,6 +27,7 @@ export default function ApplyPage() {
   const [resumeText, setResumeText] = useState('')
   const [charCount, setCharCount] = useState(0)
   const [pdfPages, setPdfPages] = useState(null)
+  const [fileLoaded, setFileLoaded] = useState(false)
   const [application, setApplication] = useState(blankApp())
   const [parsedFields, setParsedFields] = useState(blankParsed())
   const [populatedFields, setPopulatedFields] = useState(new Set())
@@ -92,6 +93,7 @@ export default function ApplyPage() {
           setResumeText(result.text)
           setCharCount(result.text.length)
           setPdfPages(result.pages)
+          setFileLoaded(true)
           setParsedFields(result.parsed)
           animatePopulate(result.parsed)
         })
@@ -104,6 +106,7 @@ export default function ApplyPage() {
         setResumeText(text)
         setCharCount(text.length)
         setPdfPages(null)
+        setFileLoaded(true)
         doParseResume(text)
       }
       reader.readAsText(file)
@@ -217,16 +220,29 @@ export default function ApplyPage() {
                   </div>
                 </div>
 
-                <div className="form-group mt-2">
-                  <textarea
-                    className="form-control"
-                    rows={10}
-                    value={resumeText}
-                    onChange={handleResumeChange}
-                    placeholder="Paste resume text here…"
-                  />
-                  <div className="char-counter">{charCount} characters</div>
-                </div>
+                {fileLoaded ? (
+                  <div style={{ marginTop: 12, fontSize: '.85rem', color: 'var(--muted)' }}>
+                    <span>{charCount} characters loaded. </span>
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      style={{ padding: '2px 8px', fontSize: '.8rem' }}
+                      onClick={() => { setResumeText(''); setCharCount(0); setFileLoaded(false); setPdfPages(null); setParsedFields(blankParsed()); setApplication(blankApp()) }}
+                    >
+                      Clear &amp; paste instead
+                    </button>
+                  </div>
+                ) : (
+                  <div className="form-group mt-2">
+                    <textarea
+                      className="form-control"
+                      rows={10}
+                      value={resumeText}
+                      onChange={handleResumeChange}
+                      placeholder="Paste resume text here…"
+                    />
+                    <div className="char-counter">{charCount} characters</div>
+                  </div>
+                )}
 
                 {parsing && (
                   <div style={{ fontSize: '.85rem', color: 'var(--accent)' }}>
