@@ -1,8 +1,8 @@
 <!-- Hero / Search -->
 <div class="hero">
   <div class="hero-content">
-    <h1>Find Your Dream Job</h1>
-    <p>Search thousands of listings and apply in minutes with our smart resume parser.</p>
+    <h1>Find Your <span>Dream Job</span></h1>
+    <p>Search curated listings and apply in minutes with our AI-powered resume parser.</p>
 
     <div class="search-bar">
       <input
@@ -41,8 +41,11 @@
 <div class="section">
   <div class="container">
     <div class="flex justify-between items-center mb-3">
-      <h2>Featured Listings</h2>
-      <a href="#!/jobs" class="btn btn-outline">View All</a>
+      <div>
+        <div class="section-label" style="margin-bottom:10px;">Open Positions</div>
+        <h2 style="margin:0;">Featured Listings</h2>
+      </div>
+      <a href="#!/jobs" class="btn btn-outline">View All Jobs →</a>
     </div>
 
     <div ng-if="vm.loading" class="spinner-wrap">
@@ -93,24 +96,29 @@
 </div>
 
 <!-- How It Works -->
-<div class="section" style="background:#fff; border-top:1px solid var(--border);">
+<div class="section how-it-works">
   <div class="container text-center">
+    <div class="section-label">Simple Process</div>
     <h2 class="mb-3">How It Works</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;max-width:800px;margin:0 auto;">
-      <div>
-        <div style="font-size:2.5rem;margin-bottom:10px;">🔍</div>
+    <p class="section-subtitle">Three steps from browsing to applying — no account required.</p>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-icon">🔍</div>
+        <div class="how-num">01</div>
         <h3>Search</h3>
-        <p style="color:var(--muted);font-size:.9rem;">Browse or search hundreds of listings filtered by role, location, or salary.</p>
+        <p>Browse curated listings filtered by role, location, type, or salary range.</p>
       </div>
-      <div>
-        <div style="font-size:2.5rem;margin-bottom:10px;">📄</div>
+      <div class="how-step">
+        <div class="how-icon">📄</div>
+        <div class="how-num">02</div>
         <h3>Parse</h3>
-        <p style="color:var(--muted);font-size:.9rem;">Paste or drop your resume — our AI parser extracts your info automatically.</p>
+        <p>Paste or drop your resume — our AI parser extracts your info automatically.</p>
       </div>
-      <div>
-        <div style="font-size:2.5rem;margin-bottom:10px;">🚀</div>
+      <div class="how-step">
+        <div class="how-icon">🚀</div>
+        <div class="how-num">03</div>
         <h3>Apply</h3>
-        <p style="color:var(--muted);font-size:.9rem;">Review the pre-filled form and submit your application in seconds.</p>
+        <p>Review the pre-filled form and submit your application in under a minute.</p>
       </div>
     </div>
   </div>

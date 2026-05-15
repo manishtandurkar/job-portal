@@ -1,25 +1,52 @@
 (function () {
   'use strict';
 
+  var module = angular.module('jobPortalApp');
+
   /**
    * <confidence-indicator confidence="high" label="Email"></confidence-indicator>
-   * Renders a coloured pill showing parser match confidence.
    */
-  angular
-    .module('jobPortalApp')
-    .directive('confidenceIndicator', function () {
-      return {
-        restrict: 'E',
-        scope: {
-          confidence: '@',
-          label:      '@',
-        },
-        template:
-          '<span class="confidence-indicator confidence-{{confidence}}">' +
-            '<span class="confidence-dot"></span>' +
-            '<span>{{label}}: {{confidence}}</span>' +
-          '</span>',
-      };
-    });
+  module.directive('confidenceIndicator', function () {
+    return {
+      restrict: 'E',
+      scope: { confidence: '@', label: '@' },
+      template:
+        '<span class="confidence-indicator confidence-{{confidence}}">' +
+          '<span class="confidence-dot"></span>' +
+          '<span>{{label}}: {{confidence}}</span>' +
+        '</span>',
+    };
+  });
+
+  // Drag-and-drop event directives (not built into AngularJS)
+  module.directive('ngDragover', function () {
+    return function (scope, element, attrs) {
+      element.on('dragover', function (e) {
+        scope.$apply(function () {
+          scope.$eval(attrs.ngDragover, { $event: e });
+        });
+      });
+    };
+  });
+
+  module.directive('ngDragleave', function () {
+    return function (scope, element, attrs) {
+      element.on('dragleave', function (e) {
+        scope.$apply(function () {
+          scope.$eval(attrs.ngDragleave, { $event: e });
+        });
+      });
+    };
+  });
+
+  module.directive('ngDrop', function () {
+    return function (scope, element, attrs) {
+      element.on('drop', function (e) {
+        scope.$apply(function () {
+          scope.$eval(attrs.ngDrop, { $event: e });
+        });
+      });
+    };
+  });
 
 }());

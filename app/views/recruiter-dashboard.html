@@ -59,7 +59,7 @@
               <td><strong>{{ job.title }}</strong></td>
               <td>{{ job.company }}</td>
               <td>{{ job.location }}</td>
-              <td><span class="badge badge-contract">{{ job.type }}</span></td>
+              <td><span class="badge" ng-class="'badge-' + job.type.toLowerCase().replace('-','').replace(' ','')">{{ job.type }}</span></td>
               <td>${{ job.salary | number }}</td>
               <td>{{ job.posted_date }}</td>
               <td>

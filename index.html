@@ -39,22 +39,22 @@
 
   <!-- ── Footer ───────────────────────────────────────────────────────────── -->
   <footer class="site-footer">
-    <p>
-      Job Portal &copy; 2026 &nbsp;|&nbsp;
-      SDG&nbsp;8: Decent Work &amp; Economic Growth &nbsp;|&nbsp;
-      <a href="data/jobs.xml" target="_blank">XML/XSLT Feed</a>
-    </p>
+    <div class="footer-inner">
+      <div class="footer-brand">Job<span>Portal</span></div>
+      <p class="footer-tagline">Connecting talent with opportunity &mdash; SDG&nbsp;8: Decent Work &amp; Economic Growth</p>
+      <div class="footer-links">
+        <a href="#!/">Home</a>
+        <a href="#!/jobs">Browse Jobs</a>
+        <a href="#!/login">Recruiter Login</a>
+        <a href="data/jobs.xml" target="_blank">XML/XSLT Feed</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 JobPortal. Built with PHP, AngularJS &amp; Node.js.</p>
+    </div>
   </footer>
 
   <!-- ── Vendor scripts ───────────────────────────────────────────────────── -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"
-          integrity="sha512-KZmyTq3PLx9EZl0RHShHQuXtrvdJ+m35tuOiwlcZfs/58C28blCreykgj7prdTROkNtANiRqrSJRC0k/xGSig=="
-          crossorigin="anonymous"
-          referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular-route.min.js"
-          integrity="sha512-6USQHQ7lkdPd7HVxC0fBnCbHmXyELtlg6E/DLX9IsFRUWPOHN9oVVv3UbDaEz4R3jMzFKFrA9gAbzXyZ6LLQ=="
-          crossorigin="anonymous"
-          referrerpolicy="no-referrer"></script>
+  <script src="assets/vendor/angular.min.js"></script>
+  <script src="assets/vendor/angular-route.min.js"></script>
 
   <!-- ── Client-side resume parser (must load before AngularJS app) ───────── -->
   <script src="assets/js/parser.js"></script>
