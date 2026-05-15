@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="jobPortalApp" ng-controller="AppController as app">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Job Portal — find jobs and apply with your resume in seconds.">
+  <title>Job Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#!/" class="nav-brand">Job<span>Portal</span></a>
+
+      <div class="nav-links">
+        <a href="#!/">Home</a>
+        <a href="#!/jobs">Browse Jobs</a>
+        <a href="data/jobs.xml" target="_blank" title="XML/XSLT feed">XML Feed</a>
+
+        <!-- Show dashboard link when logged in -->
+        <a href="#!/recruiter/dashboard" ng-if="app.auth.state.loggedIn" class="btn-nav">
+          Dashboard
+        </a>
+
+        <!-- Show login when logged out -->
+        <a href="#!/login" ng-if="!app.auth.state.loggedIn" class="btn-nav">
+          Recruiter Login
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── SPA view outlet ──────────────────────────────────────────────────── -->
+  <main>
+    <div ng-view></div>
+  </main>
+
+  <!-- ── Footer ───────────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>
+      Job Portal &copy; 2026 &nbsp;|&nbsp;
+      SDG&nbsp;8: Decent Work &amp; Economic Growth &nbsp;|&nbsp;
+      <a href="data/jobs.xml" target="_blank">XML/XSLT Feed</a>
+    </p>
+  </footer>
+
+  <!-- ── Vendor scripts ───────────────────────────────────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"
+          integrity="sha512-KZmyTq3PLx9EZl0RHShHQuXtrvdJ+m35tuOiwlcZfs/58C28blCreykgj7prdTROkNtANiRqrSJRC0k/xGSig=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular-route.min.js"
+          integrity="sha512-6USQHQ7lkdPd7HVxC0fBnCbHmXyELtlg6E/DLX9IsFRUWPOHN9oVVv3UbDaEz4R3jMzFKFrA9gAbzXyZ6LLQ=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer"></script>
+
+  <!-- ── Client-side resume parser (must load before AngularJS app) ───────── -->
+  <script src="assets/js/parser.js"></script>
+
+  <!-- ── AngularJS application ────────────────────────────────────────────── -->
+  <script src="app/app.js"></script>
+
+  <!-- Services -->
+  <script src="app/services/AuthService.js"></script>
+  <script src="app/services/JobService.js"></script>
+  <script src="app/services/ParserService.js"></script>
+
+  <!-- Controllers -->
+  <script src="app/controllers/HomeController.js"></script>
+  <script src="app/controllers/JobsController.js"></script>
+  <script src="app/controllers/JobDetailController.js"></script>
+  <script src="app/controllers/ApplyController.js"></script>
+  <script src="app/controllers/LoginController.js"></script>
+  <script src="app/controllers/RecruiterController.js"></script>
+
+  <!-- Directives -->
+  <script src="app/directives/confidenceIndicator.js"></script>
+
+</body>
+</html>

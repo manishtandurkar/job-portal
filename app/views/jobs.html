@@ -1,0 +1,127 @@
+<div class="section">
+  <div class="container">
+    <div class="page-header">
+      <h2>Job Listings</h2>
+      <p>Find the right opportunity for you.</p>
+    </div>
+
+    <div class="page-layout">
+      <!-- Filters -->
+      <aside class="filters-panel">
+        <div class="card">
+          <div class="card-header">🔎 Filter Results</div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>Search</label>
+              <input
+                type="text"
+                class="form-control"
+                ng-model="vm.filters.search"
+                placeholder="Title, company, keyword"
+                ng-keyup="$event.keyCode === 13 && vm.applyFilters()">
+            </div>
+
+            <div class="form-group">
+              <label>Location</label>
+              <input
+                type="text"
+                class="form-control"
+                ng-model="vm.filters.location"
+                placeholder="City or Remote"
+                ng-keyup="$event.keyCode === 13 && vm.applyFilters()">
+            </div>
+
+            <div class="form-group">
+              <label>Job Type</label>
+              <select class="form-control" ng-model="vm.filters.type">
+                <option value="">All Types</option>
+                <option ng-repeat="t in vm.jobTypes" value="{{ t }}">{{ t }}</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Min Salary ($)</label>
+              <input
+                type="number"
+                class="form-control"
+                ng-model="vm.filters.minSalary"
+                placeholder="e.g. 60000"
+                min="0">
+            </div>
+
+            <div class="form-group">
+              <label>Max Salary ($)</label>
+              <input
+                type="number"
+                class="form-control"
+                ng-model="vm.filters.maxSalary"
+                placeholder="e.g. 150000"
+                min="0">
+            </div>
+
+            <div class="flex gap-1" style="flex-direction:column;">
+              <button class="btn btn-primary" ng-click="vm.applyFilters()">Apply Filters</button>
+              <button class="btn btn-ghost" ng-click="vm.clearFilters()">Clear All</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-2" style="font-size:.8rem;color:var(--muted);padding:0 4px;">
+          <a href="data/jobs.xml" target="_blank">📄 View XML/XSLT feed</a>
+        </div>
+      </aside>
+
+      <!-- Results -->
+      <div>
+        <div class="results-count" ng-if="!vm.loading">
+          {{ vm.jobs.length }} result<span ng-if="vm.jobs.length !== 1">s</span> found
+        </div>
+
+        <div ng-if="vm.loading" class="spinner-wrap">
+          <div class="spinner"></div>
+          <p>Loading listings…</p>
+        </div>
+
+        <div ng-if="vm.error && !vm.loading" class="alert alert-error">{{ vm.error }}</div>
+
+        <div class="jobs-grid" ng-if="!vm.loading && vm.jobs.length">
+          <div
+            class="job-card"
+            ng-repeat="job in vm.jobs"
+            ng-click="vm.viewJob(job.id)">
+
+            <div class="job-card-header">
+              <div class="job-title">{{ job.title }}</div>
+              <div class="job-salary">${{ job.salary | number }}/yr</div>
+            </div>
+
+            <div class="job-meta">
+              <span>🏢 {{ job.company }}</span>
+              <span>📍 {{ job.location }}</span>
+              <span>
+                <span class="badge" ng-class="vm.badgeClass(job.type)">{{ job.type }}</span>
+              </span>
+            </div>
+
+            <p class="job-desc">{{ job.description }}</p>
+
+            <div class="job-footer">
+              <span class="job-date">📅 {{ job.posted_date }}</span>
+              <button
+                class="btn btn-primary btn-sm"
+                ng-click="vm.applyForJob(job.id, $event)">
+                Apply Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-state" ng-if="!vm.loading && !vm.jobs.length && !vm.error">
+          <div class="empty-icon">🔍</div>
+          <h3>No results found</h3>
+          <p>Try adjusting your filters or <button class="btn btn-ghost btn-sm" ng-click="vm.clearFilters()">clear all</button>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

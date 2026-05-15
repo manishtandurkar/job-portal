@@ -1,0 +1,70 @@
+<div class="login-wrap">
+  <div class="login-card card">
+    <div class="card-body">
+
+      <div style="text-align:center;margin-bottom:28px;">
+        <div style="font-size:2.5rem;margin-bottom:8px;">🔐</div>
+        <h2 class="login-title">Recruiter Login</h2>
+        <p class="login-subtitle">Sign in to post and manage job listings.</p>
+      </div>
+
+      <div ng-if="vm.error" class="alert alert-error">{{ vm.error }}</div>
+
+      <form name="loginForm" ng-submit="vm.login()" novalidate>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            type="text"
+            class="form-control"
+            ng-model="vm.credentials.username"
+            ng-required="true"
+            placeholder="recruiter"
+            autocomplete="username"
+            autofocus>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="form-control"
+            ng-model="vm.credentials.password"
+            ng-required="true"
+            placeholder="••••••••"
+            autocomplete="current-password">
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-group">
+            <input type="checkbox" ng-model="vm.credentials.remember">
+            Remember me for 7 days
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-lg"
+          style="width:100%;"
+          ng-disabled="vm.loading">
+          <span ng-if="vm.loading" class="spinner" style="width:14px;height:14px;border-width:2px;margin-right:6px;display:inline-block;"></span>
+          {{ vm.loading ? 'Signing in…' : 'Sign In' }}
+        </button>
+
+      </form>
+
+      <div class="alert alert-info" style="margin-top:20px;font-size:.82rem;">
+        <strong>Default credentials:</strong><br>
+        Username: <code>recruiter</code> &nbsp;|&nbsp; Password: <code>recruiter123</code><br>
+        Run <code>php php/setup.php</code> if you haven't already.
+      </div>
+
+      <div style="text-align:center;margin-top:16px;font-size:.85rem;color:var(--muted);">
+        Looking for a job? <a href="#!/jobs">Browse listings →</a>
+      </div>
+
+    </div>
+  </div>
+</div>
