@@ -27,6 +27,24 @@
   --transition:   .2s cubic-bezier(.4,0,.2,1);
 }
 
+/* ── Dark mode variables ──────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg:           #0f172a;
+  --bg-alt:       #1e293b;
+  --card:         #1e293b;
+  --text:         #f1f5f9;
+  --text-muted:   #94a3b8;
+  --muted:        #94a3b8;
+  --border:       #334155;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.2);
+  --shadow:       0 4px 16px rgba(0,0,0,.4), 0 1px 4px rgba(0,0,0,.3);
+  --shadow-lg:    0 12px 40px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.3);
+  --accent-light: #312e81;
+  --success-lt:   #064e3b;
+  --danger-lt:    #450a0a;
+  color-scheme: dark;
+}
+
 /* ── Reset & Base ─────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -116,6 +134,24 @@ h3 { font-size: 1.2rem; }
   background: rgba(255,255,255,.1);
   color: #fff;
   text-decoration: none;
+}
+
+.theme-toggle {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.8);
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+}
+.theme-toggle:hover {
+  background: rgba(255,255,255,.18);
+  color: #fff;
 }
 
 .nav-links .btn-nav {
