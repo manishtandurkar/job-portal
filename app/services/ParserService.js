@@ -26,9 +26,22 @@
             return res.data.data;
           })
           .catch(function () {
-            // Node service unavailable — use client-side parser silently
             return self.parseLocal(text);
           });
+      };
+
+      // Upload a PDF file to the Node.js service for text extraction + parsing
+      self.parsePdf = function (file) {
+        var formData = new FormData();
+        formData.append('file', file);
+
+        return $http.post(NODE_URL + '/parse-pdf', formData, {
+          headers:          { 'Content-Type': undefined },
+          transformRequest: angular.identity,
+          timeout:          15000,
+        }).then(function (res) {
+          return { parsed: res.data.data, text: res.data.text, pages: res.data.pages };
+        });
       };
     }]);
 

@@ -35,18 +35,33 @@
 
       <!-- Step 1: Resume input -->
       <div class="card mb-3">
-        <div class="card-header">Step 1 — Paste or Drop Your Resume</div>
+        <div class="card-header">
+          Step 1 — Upload or Paste Your Resume
+          <span ng-if="vm.pdfPages" class="pdf-pages-badge">{{ vm.pdfPages }}-page PDF loaded</span>
+        </div>
         <div class="card-body">
 
           <div
             class="resume-drop-zone"
-            ng-class="{ 'dragging': vm.isDragging }"
+            ng-class="{ 'dragging': vm.isDragging, 'has-file': vm.resumeText.length > 0 }"
             ng-dragover="vm.onDragOver($event)"
             ng-dragleave="vm.onDragLeave()"
             ng-drop="vm.onDrop($event)">
-            <div class="drop-icon">📄</div>
-            <p><strong>Drag &amp; drop a .txt file here</strong></p>
-            <p>or paste your resume text below</p>
+            <div class="drop-icon" ng-if="!vm.resumeText.length">📄</div>
+            <div class="drop-icon" ng-if="vm.resumeText.length">✅</div>
+            <p ng-if="!vm.resumeText.length"><strong>Drag &amp; drop your PDF or .txt resume here</strong></p>
+            <p ng-if="vm.resumeText.length" style="color:var(--success);font-weight:600;">File loaded — fields auto-filled below</p>
+            <p ng-if="!vm.resumeText.length" style="margin-top:4px;">Supports <strong>PDF</strong> and <strong>.txt</strong> &nbsp;·&nbsp; Max 10 MB</p>
+            <div style="margin-top:14px;">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                📂 Browse File
+                <input
+                  type="file"
+                  accept=".pdf,.txt,application/pdf,text/plain"
+                  style="display:none;"
+                  ng-file-select="vm.onFileSelect($event)">
+              </label>
+            </div>
           </div>
 
           <div class="form-group mt-2">

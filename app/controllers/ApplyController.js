@@ -17,6 +17,7 @@
         vm.isDragging = false;
         vm.resumeText = '';
         vm.charCount  = 0;
+        vm.pdfPages   = null;
 
         vm.application = {
           name:        '',
@@ -64,20 +65,52 @@
           vm.isDragging = false;
           var file = $event.dataTransfer.files[0];
           if (!file) return;
-          if (!file.name.toLowerCase().endsWith('.txt')) {
-            vm.error = 'Only .txt files are supported for drag-and-drop.';
-            return;
-          }
-          var reader = new FileReader();
-          reader.onload = function (e) {
-            $timeout(function () {
-              vm.resumeText = e.target.result;
-              vm.charCount  = vm.resumeText.length;
-              parseResume(vm.resumeText);
-            });
-          };
-          reader.readAsText(file);
+          handleFile(file);
         };
+
+        vm.onFileSelect = function ($event) {
+          var file = $event.target.files[0];
+          if (!file) return;
+          // Reset input so the same file can be re-selected
+          $event.target.value = '';
+          handleFile(file);
+        };
+
+        function handleFile(file) {
+          var name = file.name.toLowerCase();
+          vm.error = null;
+
+          if (name.endsWith('.pdf')) {
+            vm.parsing = true;
+            ParserService.parsePdf(file)
+              .then(function (result) {
+                vm.resumeText = result.text;
+                vm.charCount  = vm.resumeText.length;
+                vm.pdfPages   = result.pages;
+                vm.parsedFields = result.parsed;
+                animatePopulate(result.parsed);
+              })
+              .catch(function (err) {
+                vm.error = (err.data && err.data.error) || 'Could not parse PDF. Make sure it contains selectable text.';
+              })
+              .finally(function () { vm.parsing = false; });
+
+          } else if (name.endsWith('.txt')) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+              $timeout(function () {
+                vm.resumeText = e.target.result;
+                vm.charCount  = vm.resumeText.length;
+                vm.pdfPages   = null;
+                parseResume(vm.resumeText);
+              });
+            };
+            reader.readAsText(file);
+
+          } else {
+            vm.error = 'Only PDF or .txt files are supported.';
+          }
+        }
 
         // ── Parse & auto-fill ─────────────────────────────────────────────────
 

@@ -49,4 +49,15 @@
     };
   });
 
+  // File input change event (ng-change doesn't fire on <input type="file">)
+  module.directive('ngFileSelect', function () {
+    return function (scope, element, attrs) {
+      element.on('change', function (e) {
+        scope.$apply(function () {
+          scope.$eval(attrs.ngFileSelect, { $event: e });
+        });
+      });
+    };
+  });
+
 }());
