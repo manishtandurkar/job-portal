@@ -1,0 +1,200 @@
+<div class="section">
+  <div class="container" style="max-width:820px;">
+
+    <!-- Loading -->
+    <div ng-if="vm.loading" class="spinner-wrap">
+      <div class="spinner"></div><p>Loading…</p>
+    </div>
+
+    <!-- Error loading job -->
+    <div ng-if="vm.error && !vm.job && !vm.loading" class="alert alert-error">{{ vm.error }}</div>
+
+    <!-- Success screen -->
+    <div ng-if="vm.success" class="success-screen">
+      <div class="success-icon">🎉</div>
+      <h2>Application Submitted!</h2>
+      <p>Thank you for applying. The recruiter will be in touch soon.</p>
+      <div style="margin-top:24px;">
+        <a href="#!/jobs" class="btn btn-primary">Browse More Jobs</a>
+      </div>
+    </div>
+
+    <!-- Application form -->
+    <div ng-if="vm.job && !vm.loading && !vm.success">
+
+      <button class="btn btn-ghost btn-sm mb-2" ng-click="vm.goBack()">← Back to listings</button>
+
+      <div class="job-detail-header mb-3">
+        <div style="font-size:.85rem;color:var(--muted);margin-bottom:4px;">Applying for</div>
+        <div class="job-detail-title">{{ vm.job.title }}</div>
+        <div class="job-detail-meta">
+          <span>🏢 {{ vm.job.company }}</span>
+          <span>📍 {{ vm.job.location }}</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Resume input -->
+      <div class="card mb-3">
+        <div class="card-header">Step 1 — Paste or Drop Your Resume</div>
+        <div class="card-body">
+
+          <div
+            class="resume-drop-zone"
+            ng-class="{ 'dragging': vm.isDragging }"
+            ng-dragover="vm.onDragOver($event)"
+            ng-dragleave="vm.onDragLeave()"
+            ng-drop="vm.onDrop($event)">
+            <div class="drop-icon">📄</div>
+            <p><strong>Drag &amp; drop a .txt file here</strong></p>
+            <p>or paste your resume text below</p>
+          </div>
+
+          <div class="form-group mt-2">
+            <textarea
+              class="form-control"
+              rows="10"
+              ng-model="vm.resumeText"
+              ng-change="vm.onResumeInput()"
+              placeholder="Paste resume text here…"></textarea>
+            <div class="char-counter">{{ vm.charCount }} characters</div>
+          </div>
+
+          <div ng-if="vm.parsing" style="font-size:.85rem;color:var(--accent);">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="spinner" style="width:14px;height:14px;border-width:2px;"></span>
+              Parsing resume…
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Auto-filled form -->
+      <div class="card mb-3">
+        <div class="card-header">Step 2 — Review Your Information</div>
+        <div class="card-body">
+          <div ng-if="vm.error" class="alert alert-error">{{ vm.error }}</div>
+
+          <div class="form-row">
+
+            <div class="parsed-field-group">
+              <div class="parsed-field-label">
+                <label>Full Name <span style="color:var(--danger)">*</span></label>
+                <confidence-indicator
+                  ng-if="vm.parsedFields.name"
+                  confidence="{{ vm.parsedFields.name.confidence }}"
+                  label="Name">
+                </confidence-indicator>
+              </div>
+              <input
+                type="text"
+                class="form-control"
+                ng-class="{ 'field-populated': vm.isPopulated('name') }"
+                ng-model="vm.application.name"
+                ng-required="true"
+                placeholder="Your full name"
+                aria-label="Full name">
+            </div>
+
+            <div class="parsed-field-group">
+              <div class="parsed-field-label">
+                <label>Email <span style="color:var(--danger)">*</span></label>
+                <confidence-indicator
+                  ng-if="vm.parsedFields.email"
+                  confidence="{{ vm.parsedFields.email.confidence }}"
+                  label="Email">
+                </confidence-indicator>
+              </div>
+              <input
+                type="email"
+                class="form-control"
+                ng-class="{ 'field-populated': vm.isPopulated('email') }"
+                ng-model="vm.application.email"
+                ng-required="true"
+                ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]+$/"
+                placeholder="you@example.com"
+                aria-label="Email">
+            </div>
+
+          </div>
+
+          <div class="form-row">
+
+            <div class="parsed-field-group">
+              <div class="parsed-field-label">
+                <label>Phone</label>
+                <confidence-indicator
+                  ng-if="vm.parsedFields.phone"
+                  confidence="{{ vm.parsedFields.phone.confidence }}"
+                  label="Phone">
+                </confidence-indicator>
+              </div>
+              <input
+                type="tel"
+                class="form-control"
+                ng-class="{ 'field-populated': vm.isPopulated('phone') }"
+                ng-model="vm.application.phone"
+                placeholder="(555) 123-4567">
+            </div>
+
+            <div class="parsed-field-group">
+              <div class="parsed-field-label">
+                <label>Years of Experience</label>
+                <confidence-indicator
+                  ng-if="vm.parsedFields.experience"
+                  confidence="{{ vm.parsedFields.experience.confidence }}"
+                  label="Exp">
+                </confidence-indicator>
+              </div>
+              <input
+                type="number"
+                class="form-control"
+                ng-class="{ 'field-populated': vm.isPopulated('experience') }"
+                ng-model="vm.application.experience"
+                placeholder="e.g. 3"
+                min="0">
+            </div>
+
+          </div>
+
+          <!-- Skills -->
+          <div class="parsed-field-group">
+            <div class="parsed-field-label">
+              <label>Detected Skills</label>
+              <confidence-indicator
+                ng-if="vm.parsedFields.skills"
+                confidence="{{ vm.parsedFields.skills.confidence }}"
+                label="Skills">
+              </confidence-indicator>
+            </div>
+            <div class="skills-list" ng-if="vm.application.skills.length">
+              <span class="skill-tag" ng-repeat="s in vm.application.skills">{{ s }}</span>
+            </div>
+            <p ng-if="!vm.application.skills.length" style="font-size:.85rem;color:var(--muted);">
+              Paste your resume above to detect skills automatically.
+            </p>
+          </div>
+
+          <!-- Cover letter -->
+          <div class="form-group">
+            <label>Cover Letter (optional)</label>
+            <textarea
+              class="form-control"
+              rows="4"
+              ng-model="vm.application.coverLetter"
+              placeholder="Tell us why you're a great fit…"></textarea>
+          </div>
+
+          <button
+            class="btn btn-primary btn-lg"
+            ng-click="vm.submit()"
+            ng-disabled="vm.submitting">
+            <span ng-if="vm.submitting" class="spinner" style="width:14px;height:14px;border-width:2px;margin-right:4px;display:inline-block;"></span>
+            {{ vm.submitting ? 'Submitting…' : 'Submit Application' }}
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

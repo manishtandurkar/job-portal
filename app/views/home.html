@@ -1,0 +1,117 @@
+<!-- Hero / Search -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Find Your Dream Job</h1>
+    <p>Search thousands of listings and apply in minutes with our smart resume parser.</p>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        ng-model="vm.searchQuery"
+        placeholder="Job title, company, or keyword"
+        ng-keyup="$event.keyCode === 13 && vm.search()"
+        aria-label="Search query">
+      <input
+        type="text"
+        ng-model="vm.searchLocation"
+        placeholder="City, state, or Remote"
+        ng-keyup="$event.keyCode === 13 && vm.search()"
+        aria-label="Location">
+      <button class="btn btn-primary btn-lg" ng-click="vm.search()">Search Jobs</button>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">{{ vm.featuredJobs.length + 2 }}+</div>
+      <div class="lbl">Open Positions</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">100%</div>
+      <div class="lbl">Free to Apply</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">AI</div>
+      <div class="lbl">Resume Parser</div>
+    </div>
+  </div>
+</div>
+
+<!-- Featured Jobs -->
+<div class="section">
+  <div class="container">
+    <div class="flex justify-between items-center mb-3">
+      <h2>Featured Listings</h2>
+      <a href="#!/jobs" class="btn btn-outline">View All</a>
+    </div>
+
+    <div ng-if="vm.loading" class="spinner-wrap">
+      <div class="spinner"></div>
+      <p>Loading jobs…</p>
+    </div>
+
+    <div ng-if="vm.error && !vm.loading" class="alert alert-error">{{ vm.error }}</div>
+
+    <div class="jobs-grid" ng-if="!vm.loading && vm.featuredJobs.length">
+      <div
+        class="job-card"
+        ng-repeat="job in vm.featuredJobs"
+        ng-click="vm.viewJob(job.id)">
+
+        <div class="job-card-header">
+          <div class="job-title">{{ job.title }}</div>
+          <div class="job-salary">${{ job.salary | number }}/yr</div>
+        </div>
+
+        <div class="job-meta">
+          <span>🏢 {{ job.company }}</span>
+          <span>📍 {{ job.location }}</span>
+          <span>
+            <span class="badge" ng-class="vm.badgeClass(job.type)">{{ job.type }}</span>
+          </span>
+        </div>
+
+        <p class="job-desc">{{ job.description }}</p>
+
+        <div class="job-footer">
+          <span class="job-date">📅 {{ job.posted_date }}</span>
+          <button
+            class="btn btn-primary btn-sm"
+            ng-click="vm.applyForJob(job.id, $event)">
+            Apply Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" ng-if="!vm.loading && !vm.featuredJobs.length && !vm.error">
+      <div class="empty-icon">📋</div>
+      <h3>No listings yet</h3>
+      <p>Check back soon or <a href="#!/login">log in as a recruiter</a> to post jobs.</p>
+    </div>
+  </div>
+</div>
+
+<!-- How It Works -->
+<div class="section" style="background:#fff; border-top:1px solid var(--border);">
+  <div class="container text-center">
+    <h2 class="mb-3">How It Works</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;max-width:800px;margin:0 auto;">
+      <div>
+        <div style="font-size:2.5rem;margin-bottom:10px;">🔍</div>
+        <h3>Search</h3>
+        <p style="color:var(--muted);font-size:.9rem;">Browse or search hundreds of listings filtered by role, location, or salary.</p>
+      </div>
+      <div>
+        <div style="font-size:2.5rem;margin-bottom:10px;">📄</div>
+        <h3>Parse</h3>
+        <p style="color:var(--muted);font-size:.9rem;">Paste or drop your resume — our AI parser extracts your info automatically.</p>
+      </div>
+      <div>
+        <div style="font-size:2.5rem;margin-bottom:10px;">🚀</div>
+        <h3>Apply</h3>
+        <p style="color:var(--muted);font-size:.9rem;">Review the pre-filled form and submit your application in seconds.</p>
+      </div>
+    </div>
+  </div>
+</div>

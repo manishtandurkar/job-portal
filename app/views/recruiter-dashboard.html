@@ -1,0 +1,233 @@
+<div class="section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+      <div>
+        <h2>Recruiter Dashboard</h2>
+        <p>Welcome back, {{ vm.username }}!</p>
+      </div>
+      <button class="btn btn-ghost" ng-click="vm.logout()">Sign Out</button>
+    </div>
+
+    <!-- Success toast -->
+    <div class="toast" ng-if="vm.successMsg">{{ vm.successMsg }}</div>
+
+    <!-- Error -->
+    <div ng-if="vm.error" class="alert alert-error">{{ vm.error }}</div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn" ng-class="{ active: vm.activeTab === 'listings' }" ng-click="vm.activeTab = 'listings'">
+        📋 My Listings ({{ vm.jobs.length }})
+      </button>
+      <button class="tab-btn" ng-class="{ active: vm.activeTab === 'post' }" ng-click="vm.activeTab = 'post'">
+        ➕ Post New Job
+      </button>
+      <button class="tab-btn" ng-if="vm.activeTab === 'edit'" ng-class="{ active: true }">
+        ✏️ Edit Job
+      </button>
+      <button class="tab-btn" ng-if="vm.activeTab === 'applications'" ng-class="{ active: true }">
+        📩 Applications
+      </button>
+    </div>
+
+    <!-- ── Listings Tab ──────────────────────────────────────────────────── -->
+    <div ng-if="vm.activeTab === 'listings'">
+
+      <div ng-if="vm.loading" class="spinner-wrap">
+        <div class="spinner"></div><p>Loading…</p>
+      </div>
+
+      <div ng-if="!vm.loading && vm.jobs.length">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Company</th>
+              <th>Location</th>
+              <th>Type</th>
+              <th>Salary</th>
+              <th>Posted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="job in vm.jobs">
+              <td>{{ job.id }}</td>
+              <td><strong>{{ job.title }}</strong></td>
+              <td>{{ job.company }}</td>
+              <td>{{ job.location }}</td>
+              <td><span class="badge badge-contract">{{ job.type }}</span></td>
+              <td>${{ job.salary | number }}</td>
+              <td>{{ job.posted_date }}</td>
+              <td>
+                <div class="actions">
+                  <button class="btn btn-ghost btn-sm" ng-click="vm.viewApplications(job)" title="Applications">📩</button>
+                  <button class="btn btn-ghost btn-sm" ng-click="vm.startEdit(job)" title="Edit">✏️</button>
+                  <button class="btn btn-danger btn-sm" ng-click="vm.deleteJob(job.id)" title="Delete">🗑</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" ng-if="!vm.loading && !vm.jobs.length">
+        <div class="empty-icon">📋</div>
+        <h3>No listings yet</h3>
+        <p>Post your first job to get started.</p>
+        <button class="btn btn-primary mt-2" ng-click="vm.activeTab = 'post'">Post a Job</button>
+      </div>
+    </div>
+
+    <!-- ── Post Job Tab ───────────────────────────────────────────────────── -->
+    <div ng-if="vm.activeTab === 'post'">
+      <div class="card" style="max-width:640px;">
+        <div class="card-header">Post a New Job Listing</div>
+        <div class="card-body">
+          <form name="postForm" ng-submit="vm.postJob()" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Job Title <span style="color:var(--danger)">*</span></label>
+                <input type="text" class="form-control" ng-model="vm.newJob.title" ng-required="true" placeholder="e.g. Senior Developer">
+              </div>
+              <div class="form-group">
+                <label>Company <span style="color:var(--danger)">*</span></label>
+                <input type="text" class="form-control" ng-model="vm.newJob.company" ng-required="true" placeholder="Company name">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Location</label>
+                <input type="text" class="form-control" ng-model="vm.newJob.location" placeholder="City, State or Remote">
+              </div>
+              <div class="form-group">
+                <label>Employment Type</label>
+                <select class="form-control" ng-model="vm.newJob.type">
+                  <option ng-repeat="t in vm.jobTypes" value="{{ t }}">{{ t }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Annual Salary ($)</label>
+              <input type="number" class="form-control" ng-model="vm.newJob.salary" placeholder="e.g. 85000" min="0">
+            </div>
+
+            <div class="form-group">
+              <label>Job Description <span style="color:var(--danger)">*</span></label>
+              <textarea class="form-control" rows="6" ng-model="vm.newJob.description" ng-required="true" placeholder="Describe the role, responsibilities, and requirements…"></textarea>
+            </div>
+
+            <div class="flex gap-1">
+              <button type="submit" class="btn btn-primary" ng-disabled="vm.loading">
+                <span ng-if="vm.loading" class="spinner" style="width:14px;height:14px;border-width:2px;display:inline-block;margin-right:4px;"></span>
+                {{ vm.loading ? 'Posting…' : 'Post Job' }}
+              </button>
+              <button type="button" class="btn btn-ghost" ng-click="vm.activeTab = 'listings'">Cancel</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Edit Job Tab ───────────────────────────────────────────────────── -->
+    <div ng-if="vm.activeTab === 'edit' && vm.editingJob">
+      <div class="card" style="max-width:640px;">
+        <div class="card-header">Edit Job #{{ vm.editingJob.id }}</div>
+        <div class="card-body">
+          <form name="editForm" ng-submit="vm.saveEdit()" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Job Title</label>
+                <input type="text" class="form-control" ng-model="vm.editingJob.title">
+              </div>
+              <div class="form-group">
+                <label>Company</label>
+                <input type="text" class="form-control" ng-model="vm.editingJob.company">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Location</label>
+                <input type="text" class="form-control" ng-model="vm.editingJob.location">
+              </div>
+              <div class="form-group">
+                <label>Type</label>
+                <select class="form-control" ng-model="vm.editingJob.type">
+                  <option ng-repeat="t in vm.jobTypes" value="{{ t }}">{{ t }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Salary</label>
+              <input type="number" class="form-control" ng-model="vm.editingJob.salary" min="0">
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <textarea class="form-control" rows="6" ng-model="vm.editingJob.description"></textarea>
+            </div>
+
+            <div class="flex gap-1">
+              <button type="submit" class="btn btn-success" ng-disabled="vm.loading">
+                {{ vm.loading ? 'Saving…' : 'Save Changes' }}
+              </button>
+              <button type="button" class="btn btn-ghost" ng-click="vm.cancelEdit()">Cancel</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Applications Tab ──────────────────────────────────────────────── -->
+    <div ng-if="vm.activeTab === 'applications' && vm.appsView">
+
+      <div class="flex items-center gap-2 mb-3">
+        <button class="btn btn-ghost btn-sm" ng-click="vm.backToListings()">← Back</button>
+        <h3>Applications for: {{ vm.appsView.job.title }}</h3>
+      </div>
+
+      <div ng-if="vm.appsView.loading" class="spinner-wrap">
+        <div class="spinner"></div><p>Loading applications…</p>
+      </div>
+
+      <div ng-if="vm.appsView.error" class="alert alert-error">{{ vm.appsView.error }}</div>
+
+      <div ng-if="!vm.appsView.loading && vm.appsView.list.length">
+        <div class="app-card" ng-repeat="app in vm.appsView.list">
+          <div class="app-card-header">
+            <span class="app-name">{{ app.name }}</span>
+            <span class="app-date">{{ app.submitted_at }}</span>
+          </div>
+          <div class="app-meta">
+            <span>✉️ {{ app.email }}</span>
+            <span ng-if="app.phone">📞 {{ app.phone }}</span>
+            <span ng-if="app.experience">🕒 {{ app.experience }} yrs exp</span>
+          </div>
+          <div ng-if="app.skills" style="margin-top:8px;">
+            <div class="skills-list">
+              <span class="skill-tag" ng-repeat="s in app.skills.split(', ') track by $index" ng-if="s">{{ s }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" ng-if="!vm.appsView.loading && !vm.appsView.list.length && !vm.appsView.error">
+        <div class="empty-icon">📩</div>
+        <h3>No applications yet</h3>
+        <p>Applications will appear here once job seekers apply.</p>
+      </div>
+    </div>
+
+  </div>
+</div>

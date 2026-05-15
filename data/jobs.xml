@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="jobs.xsl"?>
+<jobs>
+  <job>
+    <id>1</id>
+    <title>Senior Software Engineer</title>
+    <company>TechNova Solutions</company>
+    <location>New York, NY</location>
+    <type>Full-time</type>
+    <salary>120000</salary>
+    <description>We are seeking an experienced Senior Software Engineer to join our growing team. You will design and implement scalable web applications, mentor junior developers, and collaborate with product teams to deliver high-quality software. Requirements: 5+ years of experience with JavaScript, Python, or Java. Proficiency with cloud platforms (AWS, Azure, or GCP). Strong knowledge of RESTful API design and microservices architecture. Experience with Docker and Kubernetes. Excellent problem-solving and communication skills.</description>
+    <posted_date>2026-05-01</posted_date>
+  </job>
+  <job>
+    <id>2</id>
+    <title>Frontend Developer</title>
+    <company>WebCraft Studios</company>
+    <location>San Francisco, CA</location>
+    <type>Full-time</type>
+    <salary>95000</salary>
+    <description>Join our creative team as a Frontend Developer and build responsive, pixel-perfect user interfaces. You will work closely with designers and backend engineers to deliver seamless user experiences. Requirements: 3+ years of experience with React, Angular, or Vue.js. Strong HTML, CSS, and JavaScript fundamentals. Experience with REST APIs and version control with Git. Eye for design and attention to detail. Knowledge of accessibility best practices.</description>
+    <posted_date>2026-05-03</posted_date>
+  </job>
+  <job>
+    <id>3</id>
+    <title>Data Analyst</title>
+    <company>DataPulse Inc.</company>
+    <location>Chicago, IL</location>
+    <type>Full-time</type>
+    <salary>80000</salary>
+    <description>We are looking for a Data Analyst to help us make data-driven decisions across all business functions. You will analyze large datasets, create compelling visualizations, and present actionable insights to stakeholders. Requirements: Proficiency in SQL and Python for data manipulation. Experience with Tableau or Power BI for visualization. Strong Excel and statistical analysis skills. Background in mathematics or statistics. 2+ years of relevant analytical experience.</description>
+    <posted_date>2026-05-05</posted_date>
+  </job>
+  <job>
+    <id>4</id>
+    <title>Backend PHP Developer</title>
+    <company>CloudForge Ltd.</company>
+    <location>Austin, TX</location>
+    <type>Contract</type>
+    <salary>70000</salary>
+    <description>CloudForge is seeking a skilled PHP Developer for a 12-month contract engagement. You will maintain and extend our enterprise PHP applications, build RESTful APIs, and integrate with third-party services. Requirements: 3+ years of PHP development experience. Familiarity with Laravel or Symfony frameworks. MySQL and Redis proficiency. Experience with Docker, Git, and CI/CD pipelines. Ability to write clean, well-documented code.</description>
+    <posted_date>2026-05-07</posted_date>
+  </job>
+  <job>
+    <id>5</id>
+    <title>UX/UI Designer</title>
+    <company>PixelMind Agency</company>
+    <location>Remote</location>
+    <type>Part-time</type>
+    <salary>60000</salary>
+    <description>PixelMind is looking for a talented UX/UI Designer to create beautiful, user-centered designs for our diverse client portfolio. You will collaborate with product managers and developers to translate requirements into intuitive interfaces. Requirements: Portfolio demonstrating strong UX/UI design skills. Proficiency in Figma or Adobe XD. Understanding of user research methods and usability testing. Experience with design systems. 2+ years of professional design experience.</description>
+    <posted_date>2026-05-10</posted_date>
+  </job>
+</jobs>
