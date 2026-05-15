@@ -10,22 +10,23 @@ A full-stack web application connecting job seekers with recruiters. Job seekers
 
 ### Job Seekers
 - Browse and search job listings with live filters (keyword, location, type, salary)
-- Paste resume text or drag-and-drop a `.txt` file
+- Paste resume text or drag-and-drop a PDF or `.txt` file
 - Auto-parsed resume fields: name, email, phone, skills, years of experience
 - Confidence indicators (high / medium / low) show what was detected
 - Animated field population — watch the form fill itself
-- Submit application via AJAX — no page reload
+- Submit application via fetch — no page reload
 
 ### Recruiters
 - Secure login with PHP session authentication
 - "Remember Me" — 7-day persistent cookie
-- Post, edit, and delete job listings via AJAX dashboard
+- Post, edit, and delete job listings via dashboard
 - View submitted applications per listing
 
 ### Technical
 - **XML/XSLT view** — `data/jobs.xml` renders as a styled HTML page in Firefox/Safari with zero JavaScript
 - **Dual-mode resume parser** — runs in the browser; optionally calls Node.js service for server-side validation
-- **AngularJS SPA** — client-side routing, no full page reloads
+- **React 18 SPA** — client-side routing with clean URLs (no hash), no full page reloads
+- **PDF resume upload** — drag-and-drop or browse PDF files for automatic parsing
 
 ---
 
@@ -33,14 +34,15 @@ A full-stack web application connecting job seekers with recruiters. Job seekers
 
 | Layer | Technology |
 |-------|------------|
-| Frontend framework | AngularJS 1.8 (ngRoute, controllers, services, directives) |
+| Frontend framework | React 18 (hooks, context, React Router v6) |
+| Build tool | Vite (dev server with API proxy, port 5173) |
 | Styling | CSS3 (custom, responsive, no framework) |
-| Client parser | Vanilla JavaScript + Regex |
+| Client parser | Vanilla JavaScript + Regex (ES module) |
 | Backend | PHP 7.4+ (sessions, cookies, SimpleXML, DOMDocument) |
 | Parser service | Node.js + Express |
 | Data store | XML flat files |
 | Data rendering | XSLT stylesheet |
-| Communication | AJAX (AngularJS `$http`) |
+| Communication | Fetch API |
 
 ---
 
@@ -48,37 +50,47 @@ A full-stack web application connecting job seekers with recruiters. Job seekers
 
 ```
 job-portal/
-├── index.html                  # AngularJS SPA entry point
-├── HOW_TO_RUN.md               # Detailed setup & run instructions
+├── index.html                  # Legacy AngularJS entry point (preserved)
 ├── README.md                   # This file
 ├── AGENTS.md                   # Project specification
 │
-├── app/                        # AngularJS application
-│   ├── app.js                  # Module definition + route config
-│   ├── controllers/
-│   │   ├── HomeController.js
-│   │   ├── JobsController.js
-│   │   ├── JobDetailController.js
-│   │   ├── ApplyController.js
-│   │   ├── LoginController.js
-│   │   └── RecruiterController.js
-│   ├── services/
-│   │   ├── AuthService.js      # Login / logout / session check
-│   │   ├── JobService.js       # CRUD calls to PHP API
-│   │   └── ParserService.js    # Resume parse (Node.js → local fallback)
-│   ├── directives/
-│   │   └── confidenceIndicator.js
-│   └── views/                  # HTML partials (one per route)
-│       ├── home.html
-│       ├── jobs.html
-│       ├── job-detail.html
-│       ├── apply.html
-│       ├── login.html
-│       └── recruiter-dashboard.html
+├── client/                     # React + Vite frontend
+│   ├── index.html              # Vite entry HTML
+│   ├── vite.config.js          # Vite config + API proxy
+│   ├── package.json
+│   └── src/
+│       ├── main.jsx            # React entry point
+│       ├── App.jsx             # Root component with routes
+│       ├── index.css           # All styles
+│       ├── context/
+│       │   └── AuthContext.jsx # Auth state (useAuth hook)
+│       ├── services/
+│       │   ├── authService.js
+│       │   ├── jobService.js
+│       │   └── parserService.js
+│       ├── utils/
+│       │   ├── parser.js       # Regex resume parser (ES module)
+│       │   ├── salary.js
+│       │   └── badges.js
+│       ├── components/
+│       │   ├── Navbar.jsx
+│       │   ├── Footer.jsx
+│       │   ├── JobCard.jsx
+│       │   ├── Spinner.jsx
+│       │   ├── Toast.jsx
+│       │   └── ConfidenceIndicator.jsx
+│       └── pages/
+│           ├── HomePage.jsx
+│           ├── JobsPage.jsx
+│           ├── JobDetailPage.jsx
+│           ├── ApplyPage.jsx
+│           ├── LoginPage.jsx
+│           └── RecruiterDashboard.jsx
 │
+├── app/                        # Legacy AngularJS application (preserved)
 ├── assets/
-│   ├── css/style.css           # All styles — responsive, dark nav, cards
-│   └── js/parser.js            # Client-side regex resume parser
+│   ├── css/style.css           # Legacy styles
+│   └── js/parser.js            # Legacy client-side parser
 │
 ├── php/
 │   ├── config.php              # Shared path constants
@@ -117,7 +129,7 @@ php php/setup.php
 
 Creates the recruiter account and validates data files.
 
-### 3. Start PHP server
+### 3. Start PHP server (API backend)
 
 ```bash
 php -S localhost:8080
@@ -133,10 +145,20 @@ npm start
 
 Runs on port 3000. The app works without it — falls back to the in-browser parser.
 
-### 5. Open in browser
+### 5. Start React frontend
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Runs on port 5173. Vite proxies `/php/*` to PHP (8080) and `/parse` to Node (3000).
+
+### 6. Open in browser
 
 ```
-http://localhost:8080
+http://localhost:5173
 ```
 
 ---
@@ -156,12 +178,12 @@ http://localhost:8080
 
 | URL | Description |
 |-----|-------------|
-| `/#/` | Home with featured jobs and search |
-| `/#/jobs` | All listings with filters |
-| `/#/jobs/:id` | Single job detail |
-| `/#/apply/:id` | Apply with resume parser |
-| `/#/login` | Recruiter login |
-| `/#/recruiter/dashboard` | Post, edit, delete jobs; view applications |
+| `/` | Home with featured jobs and search |
+| `/jobs` | All listings with filters |
+| `/jobs/:id` | Single job detail |
+| `/apply/:id` | Apply with resume parser (PDF/txt upload + paste) |
+| `/login` | Recruiter login |
+| `/recruiter/dashboard` | Post, edit, delete jobs; view applications |
 | `/data/jobs.xml` | Raw XML (opens as XSLT-styled HTML in Firefox/Safari) |
 
 ---
@@ -179,6 +201,11 @@ Runs entirely client-side with no external dependencies.
 | Experience | Regex | "5 years of experience" → `5` |
 
 Each detected field gets a **confidence badge** so applicants know what was auto-filled vs. what needs manual entry.
+
+### Supported input formats
+- **PDF** — drag-and-drop or browse; parsed via Node.js service (requires Node.js running on port 3000)
+- **.txt** — drag-and-drop or browse; parsed entirely in the browser
+- **Paste** — paste text directly into the textarea; parsed in the browser with 500ms debounce
 
 ### Supported skill keywords (sample)
 
@@ -211,17 +238,18 @@ Base URL: `http://localhost:3000`
 |--------|----------|-------------|
 | GET | `/health` | Health check |
 | POST | `/parse` | Parse resume — body: `{ "text": "..." }` |
+| POST | `/parse-pdf` | Parse PDF resume — multipart form with `file` field |
 | GET | `/resume/:filename` | Read & parse an uploaded file |
 
 ---
 
 ## Screenshots
 
-> Run the app at `http://localhost:8080` to see it in action.
+> Run the app at `http://localhost:5173` to see it in action.
 
 - **Home** — hero search bar + featured job cards
 - **Jobs** — filter sidebar + responsive card grid
-- **Apply** — drag-and-drop resume zone + confidence indicators + animated form fill
+- **Apply** — drag-and-drop resume zone (PDF/txt) + confidence indicators + animated form fill
 - **Dashboard** — tabbed recruiter panel (listings / post / edit / applications)
 - **XML Feed** — open `data/jobs.xml` in Firefox to see the XSLT-rendered view
 
@@ -235,7 +263,9 @@ Base URL: `http://localhost:3000`
 
 **XSLT view blank in Chrome** → Chrome blocks local XSL transforms; use Firefox or Safari, or serve via HTTP
 
-**Port 8080 in use** → `php -S localhost:9090`
+**Port 8080 in use** → `php -S localhost:9090` and update `vite.config.js` proxy target
+
+**PDF parsing fails** → ensure Node.js service is running on port 3000 (`cd node-service && npm start`)
 
 **Permission errors on data/ or uploads/** → `chmod 755 data/ uploads/`
 

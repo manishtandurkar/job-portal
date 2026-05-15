@@ -16,17 +16,15 @@ reads plain text input and automatically extracts structured fields using patter
 ## Tech Stack
 
 ### Frontend
-- **HTML5** — semantic page structure
-- **CSS3** — layout, responsiveness, transitions
-- **JavaScript (Vanilla)** — DOM manipulation, event handling, regex-based resume parsing
-- **AngularJS (1.x)** — SPA framework for job listing views, two-way data binding, form validation, routing between views
+- **React 18** — hooks, context API, React Router v6 for client-side routing
+- **Vite** — build tool and dev server with API proxy configuration
 
 ### Backend
 - **PHP** — server-side logic, authentication, session and cookie management, XML handling
 - **Node.js** — resume parsing service, event-driven processing, module system
 
 ### Communication
-- **AJAX (XMLHttpRequest / Fetch)** — asynchronous data exchange between frontend and backend without page reloads
+- **Fetch API** — asynchronous data exchange between frontend and backend without page reloads
 
 ### Data
 - **XML** — structured storage format for job listings
@@ -41,7 +39,7 @@ reads plain text input and automatically extracts structured fields using patter
 
 ### Job Seeker
 - Can search and browse job listings
-- Can paste or upload resume text
+- Can paste or upload resume text (PDF or .txt)
 - Resume gets auto-parsed into structured fields
 - Can review and submit application
 
@@ -63,32 +61,33 @@ reads plain text input and automatically extracts structured fields using patter
   - Skills (match against a predefined keyword list)
   - Years of experience (numeric patterns near the word "experience")
 - Regex patterns must be compiled and reusable, not written inline every time
-- Parsing should be triggered on input change, not on form submit
-- Extracted fields should auto-populate the application form in real time
-- Show a confidence indicator (matched / not matched) for each parsed field
+- Parsing should be triggered on input change (debounced), not on form submit
+- Extracted fields should auto-populate the application form in real time with animation
+- Show a confidence indicator (high / medium / low) for each parsed field
 
-### DOM Manipulation
-- The resume upload section should allow drag-and-drop of a `.txt` file or direct paste
-- Parsed fields should animate into the form fields visually (not just appear instantly)
-- Job cards on the listing page must be dynamically generated from data — no hardcoded HTML cards
-- Filters (by location, job type, salary range) must update the visible listings without a page reload
-- Implement a character counter on the resume paste textarea
-- Show / hide sections conditionally based on user role (seeker vs recruiter)
-
-### AngularJS SPA
-- Use `ngRoute` or `ui-router` for client-side routing between views:
+### React Frontend
+- Use React hooks (`useState`, `useEffect`, `useCallback`, `useRef`) for all state and side effects
+- Use React Context (`AuthContext`) for global auth state — no prop drilling for user data
+- Use React Router v6 (`BrowserRouter`, `Routes`, `Route`, `useNavigate`, `useParams`) for routing:
   - `/` — home / job search
-  - `/jobs` — full job listing
+  - `/jobs` — full job listing with filters
   - `/jobs/:id` — job detail page
   - `/apply/:id` — application page with resume parser
-  - `/recruiter/dashboard` — post and manage listings
+  - `/recruiter/dashboard` — post and manage listings (protected route)
   - `/login` — authentication page
-- Use controllers to manage data for each view
-- Use services or factories for shared logic (job data fetching, auth state)
-- Use AngularJS form validation directives for all forms (`ng-required`, `ng-pattern`, etc.)
-- Use `ng-repeat` for rendering job cards from a data array
-- Use `ng-model` for two-way binding between parsed resume fields and form inputs
-- Avoid putting business logic directly in controllers — delegate to services
+- Keep components focused: pages in `pages/`, reusable UI in `components/`, data fetching in `services/`
+- Use service modules (`authService`, `jobService`, `parserService`) for all API calls — never fetch directly inside components
+- Utility functions (`salary.js`, `badges.js`, `parser.js`) live in `utils/`
+- Form validation is done in component state — no external form library needed
+- Avoid putting business logic directly in page components — delegate to services and utils
+
+### DOM Interaction
+- The resume upload section must allow drag-and-drop of a PDF or `.txt` file or direct paste
+- Parsed fields should animate into the form fields visually (CSS keyframe animation on population)
+- Job cards on the listing page must be generated from data — no hardcoded HTML cards
+- Filters (by location, job type, salary range) must update the visible listings without a page reload
+- Implement a character counter on the resume paste textarea
+- Show/hide sections conditionally based on auth state (seeker vs recruiter)
 
 ### PHP Backend
 - All server-side routes must be separate PHP files or handled through a simple front controller
@@ -100,7 +99,7 @@ reads plain text input and automatically extracts structured fields using patter
   - Reading all listings
   - Adding a new listing
   - Deleting a listing by ID
-  - Returning listings as JSON for AJAX consumption
+  - Returning listings as JSON for fetch consumption
 - Use `SimpleXML` or `DOMDocument` for XML operations
 - Validate and sanitize all incoming POST data before processing
 
@@ -109,7 +108,7 @@ reads plain text input and automatically extracts structured fields using patter
   - Each job has: id, title, company, location, type, salary, description, posted date
 - Provide an XSLT stylesheet that transforms the raw XML into a readable HTML page
 - The XSLT view serves as a standalone "browse jobs" page that works without JavaScript
-- This demonstrates the XML + XSLT pipeline independently from the AngularJS view
+- This demonstrates the XML + XSLT pipeline independently from the React view
 
 ### Node.js
 - Node.js handles the resume parsing on the server side as a fallback or enhanced service
@@ -119,13 +118,14 @@ reads plain text input and automatically extracts structured fields using patter
 - Demonstrate understanding of the Node.js event loop by using asynchronous callbacks or promises — avoid synchronous file operations
 - Use npm for dependency management; keep a `package.json` with all dependencies listed
 
-### AJAX
-- All job search queries must go through AJAX — no full page reloads on search
-- Application form submission must use AJAX — show success or error message inline
-- Resume parsing can optionally call the Node.js parsing endpoint via AJAX for server-side validation
-- Recruiter dashboard must use AJAX to post and delete listings without reloading the page
-- Always handle AJAX errors gracefully — show a user-friendly message if the request fails
-- Use loading spinners or skeleton placeholders while waiting for responses
+### API Communication
+- All job search queries must go through fetch calls — no full page reloads on search
+- Application form submission must use fetch — show success or error message inline
+- Resume parsing optionally calls the Node.js parsing endpoint via fetch for server-side validation
+- Recruiter dashboard must use fetch to post and delete listings without reloading the page
+- Always handle fetch errors gracefully — show a user-friendly message if the request fails
+- Use loading spinners while waiting for responses
+- Vite dev server proxies `/php/*` to `http://localhost:8080` and `/parse` to `http://localhost:3000`
 
 ---
 
@@ -134,19 +134,47 @@ reads plain text input and automatically extracts structured fields using patter
 ```
 job-portal/
 │
-├── index.html                  # AngularJS SPA entry point
+├── index.html                  # Legacy AngularJS SPA entry point (preserved)
 ├── AGENTS.md                   # This file
 │
-├── app/                        # AngularJS application
-│   ├── app.js                  # Module definition and routing config
-│   ├── controllers/            # One controller per view
-│   ├── services/               # Shared services (auth, jobs, parser)
-│   ├── views/                  # HTML partials for each route
-│   └── directives/             # Custom AngularJS directives if needed
+├── client/                     # React + Vite frontend (new)
+│   ├── index.html              # Vite entry HTML
+│   ├── vite.config.js          # Vite config with API proxy
+│   ├── package.json
+│   └── src/
+│       ├── main.jsx            # React entry point
+│       ├── App.jsx             # Root component with routes
+│       ├── index.css           # All styles (migrated from assets/css/style.css)
+│       ├── context/
+│       │   └── AuthContext.jsx # Auth state provider
+│       ├── services/
+│       │   ├── authService.js  # Login / logout / session check
+│       │   ├── jobService.js   # CRUD calls to PHP API
+│       │   └── parserService.js# Resume parse (Node.js → local fallback)
+│       ├── utils/
+│       │   ├── parser.js       # Client-side regex resume parser (ES module)
+│       │   ├── salary.js       # Salary formatting helper
+│       │   └── badges.js       # Job type badge class helper
+│       ├── components/
+│       │   ├── Navbar.jsx
+│       │   ├── Footer.jsx
+│       │   ├── JobCard.jsx
+│       │   ├── Spinner.jsx
+│       │   ├── Toast.jsx
+│       │   └── ConfidenceIndicator.jsx
+│       └── pages/
+│           ├── HomePage.jsx
+│           ├── JobsPage.jsx
+│           ├── JobDetailPage.jsx
+│           ├── ApplyPage.jsx
+│           ├── LoginPage.jsx
+│           └── RecruiterDashboard.jsx
+│
+├── app/                        # Legacy AngularJS application (preserved)
 │
 ├── assets/
-│   ├── css/                    # Stylesheets
-│   └── js/                     # Vanilla JS utilities (regex parser, DOM helpers)
+│   ├── css/                    # Legacy stylesheets
+│   └── js/                     # Legacy Vanilla JS utilities
 │
 ├── php/
 │   ├── auth.php                # Login, logout, session handling
@@ -170,15 +198,16 @@ job-portal/
 
 ## Development Rules
 
-- Keep each file focused on a single responsibility — no mixing of PHP logic and HTML presentation in the same file
+- Keep each file focused on a single responsibility — no mixing of data fetching and UI rendering in the same component
 - Never expose the `uploads/` or `data/` directories publicly without access checks
-- AngularJS views must never make direct PHP calls — always go through AJAX service layer
+- React pages must never call fetch directly — always go through a service module
 - Regex patterns must be documented with a comment explaining what each pattern matches
-- All forms must have both client-side (AngularJS) and server-side (PHP) validation — never rely on just one
+- All forms must have client-side validation; server-side (PHP) validation is the final guard
 - Sessions must be started at the top of every PHP file that uses them
-- Node.js server must run on a different port than PHP (e.g. PHP on 80/8080, Node on 3000)
+- Node.js server must run on a different port than PHP (PHP on 8080, Node on 3000)
+- React dev server runs on port 5173 and proxies API calls to PHP (8080) and Node (3000)
 - XML file must be kept well-formed at all times — validate after every write operation
-- AJAX calls must include proper error handling — never silently fail
+- API calls must include proper error handling — never silently fail
 
 ---
 
@@ -186,24 +215,25 @@ job-portal/
 
 | Page | Role | Key Feature |
 |---|---|---|
-| Home / Search | Both | AJAX-powered live job search |
-| Job Listings | Both | AngularJS `ng-repeat` job cards with filters |
+| Home / Search | Both | Live job search with featured listings |
+| Job Listings | Both | React job cards with filter sidebar |
 | Job Detail | Both | Single job view, apply button |
-| Apply | Seeker | Resume paste + regex parser + auto-fill form |
+| Apply | Seeker | Resume paste/upload + regex parser + auto-fill form |
 | Login | Recruiter | PHP session auth, remember-me cookie |
-| Recruiter Dashboard | Recruiter | Post, edit, delete jobs via AJAX |
+| Recruiter Dashboard | Recruiter | Post, edit, delete jobs; view applications |
 | XML Feed View | Both | Raw XML rendered via XSLT (no JS required) |
 
 ---
 
 ## Key Features Summary
 
-- Regex-based resume parser running in the browser
-- AngularJS single-page app with client-side routing
+- Regex-based resume parser running in the browser (ES module)
+- React 18 single-page app with React Router v6 (clean URLs, no hash routing)
 - PHP session authentication for recruiters
 - XML job data store with XSLT rendering
-- Node.js service for server-side resume processing
-- Full AJAX communication layer — no unnecessary page reloads
+- Node.js service for server-side resume processing (with local fallback)
+- Full fetch-based communication layer — no unnecessary page reloads
+- PDF resume upload support via Node.js parser service
 
 ---
 
@@ -219,6 +249,7 @@ particularly for users who are not familiar with formal application processes.
 
 - Start with the data layer: define the XML schema and set up the PHP XML handler first
 - Build and test the regex parser in isolation before integrating it into the form
-- Get the AngularJS routing working with static/mock data before wiring up live AJAX calls
-- The Node.js service is independent — build and test it separately, then connect via AJAX
+- Get the React routing working with static/mock data before wiring up live fetch calls
+- The Node.js service is independent — build and test it separately, then connect via fetch
 - The XSLT view can be built last as it is a standalone demonstration page
+- Run `cd client && npm install && npm run dev` to start the React dev server on port 5173
