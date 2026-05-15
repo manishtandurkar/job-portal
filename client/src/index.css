@@ -300,7 +300,7 @@ h3 { font-size: 1.2rem; }
   font-size: .9rem;
   font-family: inherit;
   transition: border-color var(--transition), box-shadow var(--transition);
-  background: #fff;
+  background: var(--card);
   color: var(--text);
 }
 .form-control:focus {
@@ -592,7 +592,7 @@ textarea.form-control { resize: vertical; min-height: 90px; }
   line-height: 1.85;
   font-size: .9rem;
   border: 1px solid var(--border);
-  color: #334155;
+  color: var(--text);
 }
 
 /* ── Resume upload area ───────────────────────────────────────────────────── */
@@ -820,7 +820,7 @@ textarea.form-control { resize: vertical; min-height: 90px; }
 
 /* ── Application cards ────────────────────────────────────────────────────── */
 .app-card {
-  background: #fff;
+  background: var(--card);
   border-radius: var(--radius);
   padding: 18px 20px;
   margin-bottom: 12px;
@@ -935,7 +935,7 @@ textarea.form-control { resize: vertical; min-height: 90px; }
 
 /* ── How It Works section ─────────────────────────────────────────────────── */
 .how-it-works {
-  background: #fff;
+  background: var(--card);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -1014,3 +1014,41 @@ textarea.form-control { resize: vertical; min-height: 90px; }
   .form-row { grid-template-columns: 1fr; }
   .hero h1 { font-size: 1.9rem; }
 }
+
+/* ── Dark mode overrides for hardcoded colours ────────────────────────────── */
+[data-theme="dark"] .search-bar input {
+  background: #1e293b;
+  color: var(--text);
+}
+[data-theme="dark"] .search-bar input::placeholder { color: var(--muted); }
+
+[data-theme="dark"] .login-wrap {
+  background: linear-gradient(135deg, var(--bg) 0%, #1e1b4b 100%);
+}
+
+[data-theme="dark"] .alert-warn {
+  background: #3d2b00;
+  color: #fcd34d;
+  border-left-color: var(--warning);
+}
+
+[data-theme="dark"] .badge-remote { background: #2e1065; color: #c4b5fd; }
+[data-theme="dark"] .badge-fulltime { background: #064e3b; color: #6ee7b7; }
+[data-theme="dark"] .badge-parttime { background: #451a03; color: #fcd34d; }
+[data-theme="dark"] .badge-contract { background: #1e3a5f; color: #93c5fd; }
+[data-theme="dark"] .badge-internship { background: #500724; color: #f9a8d4; }
+
+[data-theme="dark"] .resume-drop-zone {
+  background: var(--bg-alt);
+}
+[data-theme="dark"] .resume-drop-zone:hover { background: #1e1b4b; }
+[data-theme="dark"] .resume-drop-zone.dragging { background: #1e1b4b; }
+[data-theme="dark"] .resume-drop-zone.has-file { background: #022c22; }
+
+@keyframes fieldPopDark {
+  0%   { background: #312e81; }
+  100% { background: var(--card); }
+}
+[data-theme="dark"] .field-populated { animation: fieldPopDark 1s ease; }
+
+[data-theme="dark"] .dashboard-table tr:hover td { background: #253348; }
