@@ -64,6 +64,7 @@ class XmlHandler
         $this->addTextChild($dom, $job, 'location',    $data['location']);
         $this->addTextChild($dom, $job, 'type',        $data['type']);
         $this->addTextChild($dom, $job, 'salary',      (string)(int)$data['salary']);
+        $this->addTextChild($dom, $job, 'currency',    $data['currency'] ?? 'USD');
         $this->addTextChild($dom, $job, 'description', $data['description']);
         $this->addTextChild($dom, $job, 'posted_date', date('Y-m-d'));
 
@@ -177,6 +178,7 @@ class XmlHandler
             'location'    => (string)$job->location,
             'type'        => (string)$job->type,
             'salary'      => (int)$job->salary,
+            'currency'    => isset($job->currency) ? (string)$job->currency : 'USD',
             'description' => (string)$job->description,
             'posted_date' => (string)$job->posted_date,
         ];

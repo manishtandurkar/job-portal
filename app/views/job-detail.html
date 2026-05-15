@@ -25,7 +25,7 @@
         </div>
 
         <div class="flex items-center justify-between" style="flex-wrap:wrap;gap:12px;">
-          <div class="job-detail-salary">${{ vm.job.salary | number }} / year</div>
+          <div class="job-detail-salary">{{ vm.job.salary | salaryDisplay:vm.job.currency }}</div>
           <button class="btn btn-primary btn-lg" ng-click="vm.apply()">
             Apply for this Job
           </button>

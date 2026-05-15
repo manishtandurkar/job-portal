@@ -40,6 +40,17 @@
 
     }])
 
+    .filter('salaryDisplay', function () {
+      return function (salary, currency) {
+        if (!salary) return '';
+        if (currency === 'INR') {
+          var lpa = Math.round(salary / 100000);
+          return '₹' + lpa + ' LPA';
+        }
+        return '$' + Number(salary).toLocaleString() + '/yr';
+      };
+    })
+
     // Root controller — drives navbar auth state
     .controller('AppController', ['AuthService', '$location', function (AuthService, $location) {
       var vm = this;

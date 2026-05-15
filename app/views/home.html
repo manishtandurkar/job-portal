@@ -63,7 +63,7 @@
 
         <div class="job-card-header">
           <div class="job-title">{{ job.title }}</div>
-          <div class="job-salary">${{ job.salary | number }}/yr</div>
+          <div class="job-salary">{{ job.salary | salaryDisplay:job.currency }}</div>
         </div>
 
         <div class="job-meta">
