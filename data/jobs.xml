@@ -4,56 +4,56 @@
   <job>
     <id>1</id>
     <title>Senior Software Engineer</title>
-    <company>TechNova Solutions</company>
-    <location>New York, NY</location>
+    <company>Tata Consultancy Services</company>
+    <location>Bengaluru, Karnataka</location>
     <type>Full-time</type>
-    <salary>120000</salary>
-    <currency>USD</currency>
-    <description>We are seeking an experienced Senior Software Engineer to join our growing team. You will design and implement scalable web applications, mentor junior developers, and collaborate with product teams to deliver high-quality software. Requirements: 5+ years of experience with JavaScript, Python, or Java. Proficiency with cloud platforms (AWS, Azure, or GCP). Strong knowledge of RESTful API design and microservices architecture. Experience with Docker and Kubernetes. Excellent problem-solving and communication skills.</description>
+    <salary>2500000</salary>
+    <currency>INR</currency>
+    <description>TCS is hiring a Senior Software Engineer for its Digital Products &amp; Platforms division. You will design and implement scalable enterprise applications, mentor a team of 4-6 junior engineers, and collaborate with global delivery teams. Requirements: 5+ years of experience with Java, Python, or Node.js. Strong knowledge of microservices, REST API design, and cloud platforms (AWS/Azure). Experience with Docker, Kubernetes, and CI/CD pipelines. Excellent communication and stakeholder management skills. B.Tech/B.E. in Computer Science or equivalent. CTC up to 25 LPA.</description>
     <posted_date>2026-05-01</posted_date>
   </job>
   <job>
     <id>2</id>
-    <title>Frontend Developer</title>
-    <company>WebCraft Studios</company>
-    <location>San Francisco, CA</location>
+    <title>Frontend Developer (React)</title>
+    <company>Zomato</company>
+    <location>Gurugram, Haryana</location>
     <type>Full-time</type>
-    <salary>95000</salary>
-    <currency>USD</currency>
-    <description>Join our creative team as a Frontend Developer and build responsive, pixel-perfect user interfaces. You will work closely with designers and backend engineers to deliver seamless user experiences. Requirements: 3+ years of experience with React, Angular, or Vue.js. Strong HTML, CSS, and JavaScript fundamentals. Experience with REST APIs and version control with Git. Eye for design and attention to detail. Knowledge of accessibility best practices.</description>
+    <salary>1800000</salary>
+    <currency>INR</currency>
+    <description>Zomato is looking for a Frontend Developer to build fast, accessible, and delightful experiences for millions of users across its food delivery and dining-out products. You will own feature modules end-to-end, collaborate with designers, and ship daily. Requirements: 3+ years of experience with React.js and TypeScript. Strong CSS, performance optimisation, and accessibility skills. Experience with REST APIs, GraphQL, and state management (Redux/Zustand). Familiarity with A/B testing and analytics instrumentation. CTC up to 18 LPA.</description>
     <posted_date>2026-05-03</posted_date>
   </job>
   <job>
     <id>3</id>
     <title>Data Analyst</title>
-    <company>DataPulse Inc.</company>
-    <location>Chicago, IL</location>
+    <company>Paytm (One97 Communications)</company>
+    <location>Noida, Uttar Pradesh</location>
     <type>Full-time</type>
-    <salary>80000</salary>
-    <currency>USD</currency>
-    <description>We are looking for a Data Analyst to help us make data-driven decisions across all business functions. You will analyze large datasets, create compelling visualizations, and present actionable insights to stakeholders. Requirements: Proficiency in SQL and Python for data manipulation. Experience with Tableau or Power BI for visualization. Strong Excel and statistical analysis skills. Background in mathematics or statistics. 2+ years of relevant analytical experience.</description>
+    <salary>1500000</salary>
+    <currency>INR</currency>
+    <description>Paytm is seeking a Data Analyst to support growth, lending, and payments teams with actionable insights. You will build dashboards, run cohort analyses, and identify revenue opportunities from transaction data. Requirements: Proficiency in SQL (complex joins, window functions) and Python (Pandas, NumPy). Experience with Tableau or Metabase for dashboards. Strong understanding of funnel metrics, retention, and LTV analysis. Background in mathematics, statistics, or economics. 2+ years of analytical experience in fintech or e-commerce. CTC up to 15 LPA.</description>
     <posted_date>2026-05-05</posted_date>
   </job>
   <job>
     <id>4</id>
     <title>Backend PHP Developer</title>
-    <company>CloudForge Ltd.</company>
-    <location>Austin, TX</location>
+    <company>Wipro Technologies</company>
+    <location>Hyderabad, Telangana</location>
     <type>Contract</type>
-    <salary>70000</salary>
-    <currency>USD</currency>
-    <description>CloudForge is seeking a skilled PHP Developer for a 12-month contract engagement. You will maintain and extend our enterprise PHP applications, build RESTful APIs, and integrate with third-party services. Requirements: 3+ years of PHP development experience. Familiarity with Laravel or Symfony frameworks. MySQL and Redis proficiency. Experience with Docker, Git, and CI/CD pipelines. Ability to write clean, well-documented code.</description>
+    <salary>1400000</salary>
+    <currency>INR</currency>
+    <description>Wipro is seeking a Backend PHP Developer for a 12-month engagement on a large-scale enterprise portal for a BFSI client. You will build and maintain RESTful APIs, optimise database queries, and ensure code quality through reviews and unit tests. Requirements: 3+ years of PHP development with Laravel or Symfony. MySQL and Redis proficiency. Experience with Git, Docker, and CI/CD pipelines (Jenkins/GitLab). Ability to work in an Agile/Scrum team. Strong written and verbal communication. CTC up to 14 LPA.</description>
     <posted_date>2026-05-07</posted_date>
   </job>
   <job>
     <id>5</id>
     <title>UX/UI Designer</title>
-    <company>PixelMind Agency</company>
-    <location>Remote</location>
-    <type>Part-time</type>
-    <salary>60000</salary>
-    <currency>USD</currency>
-    <description>PixelMind is looking for a talented UX/UI Designer to create beautiful, user-centered designs for our diverse client portfolio. You will collaborate with product managers and developers to translate requirements into intuitive interfaces. Requirements: Portfolio demonstrating strong UX/UI design skills. Proficiency in Figma or Adobe XD. Understanding of user research methods and usability testing. Experience with design systems. 2+ years of professional design experience.</description>
+    <company>BYJU'S (Think &amp; Learn)</company>
+    <location>Bengaluru, Karnataka</location>
+    <type>Full-time</type>
+    <salary>1600000</salary>
+    <currency>INR</currency>
+    <description>BYJU'S is looking for a UX/UI Designer to craft intuitive learning experiences for students across K-12 and competitive exam preparation. You will own end-to-end design: research, wireframes, prototypes, and visual polish. Requirements: Portfolio demonstrating strong UX process and visual design. Proficiency in Figma; experience with interactive prototypes and design systems. Ability to conduct usability tests and synthesise findings. Collaboration with product managers and engineers in a fast-paced environment. 2+ years of professional product design experience. CTC up to 16 LPA.</description>
     <posted_date>2026-05-10</posted_date>
   </job>
   <!-- ── India Jobs ── -->

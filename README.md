@@ -1,6 +1,8 @@
 # Job Portal with Resume Parser
 
-A full-stack web application connecting job seekers with recruiters. Job seekers can search listings and apply using an AI-powered resume parser that auto-fills the application form. Recruiters can post, edit, and manage listings from a protected dashboard.
+A full-stack web application connecting Indian job seekers with recruiters. Job seekers can search listings and apply using an AI-powered resume parser that auto-fills the application form. Recruiters can post, edit, and manage listings from a protected dashboard.
+
+**India-focused** — all 40 listings feature Indian companies (TCS, Zomato, Flipkart, Razorpay, Infosys…), Indian cities, and salaries displayed in **₹ LPA** format.
 
 **SDG 8 — Decent Work and Economic Growth**
 
@@ -195,7 +197,7 @@ Runs entirely client-side with no external dependencies.
 | Field | Method | Example |
 |-------|--------|---------|
 | Email | Regex | `john@example.com` → high confidence |
-| Phone | Regex | `(555) 123-4567` → high confidence |
+| Phone | Regex | `+91 98765 43210` → high confidence |
 | Name | Heuristic | First 2–5 capitalized words near top |
 | Skills | Keyword list (60+) | JavaScript, Python, Docker, AWS… |
 | Experience | Regex | "5 years of experience" → `5` |
