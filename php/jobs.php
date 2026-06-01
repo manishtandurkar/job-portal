@@ -105,7 +105,7 @@ function handlePost(XmlHandler $handler): void
 {
     $data = json_decode(file_get_contents('php://input'), true) ?? $_POST;
 
-    $required = ['title', 'company', 'location', 'type', 'salary', 'description'];
+    $required = ['title', 'company', 'location', 'type', 'description'];
     foreach ($required as $field) {
         if (empty($data[$field])) {
             http_response_code(400);
@@ -170,12 +170,15 @@ function handleDelete(XmlHandler $handler): void
 
 function sanitizeJobData(array $data): array
 {
+    $allowedCurrencies = ['INR', 'USD'];
+    $currency = strtoupper(trim($data['currency'] ?? 'INR'));
     return [
         'title'       => strip_tags(trim($data['title']       ?? '')),
         'company'     => strip_tags(trim($data['company']     ?? '')),
         'location'    => strip_tags(trim($data['location']    ?? '')),
         'type'        => strip_tags(trim($data['type']        ?? '')),
         'salary'      => max(0, (int)($data['salary']         ?? 0)),
+        'currency'    => in_array($currency, $allowedCurrencies, true) ? $currency : 'INR',
         'description' => strip_tags(trim($data['description'] ?? '')),
     ];
 }

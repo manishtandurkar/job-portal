@@ -303,7 +303,7 @@ export default function ApplyPage() {
                       className={`form-control${isPopulated('phone') ? ' field-populated' : ''}`}
                       value={application.phone}
                       onChange={e => setApplication(prev => ({ ...prev, phone: e.target.value }))}
-                      placeholder="(555) 123-4567"
+                      placeholder="+91 98765 43210"
                     />
                   </div>
                   <div className="parsed-field-group">

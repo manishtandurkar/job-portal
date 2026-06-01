@@ -768,14 +768,24 @@ textarea.form-control { resize: vertical; min-height: 90px; }
 .login-subtitle { font-size: .9rem; color: var(--text-muted); margin-bottom: 28px; }
 
 .checkbox-group {
-  display: flex;
+  display: flex !important;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   cursor: pointer;
   font-size: .875rem;
+  font-weight: 500;
   color: var(--text-muted);
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  margin-bottom: 0 !important;
 }
-.checkbox-group input[type=checkbox] { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent); }
+.checkbox-group input[type=checkbox] {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
 
 /* ── Demo credentials hint ────────────────────────────────────────────────── */
 .demo-credentials {

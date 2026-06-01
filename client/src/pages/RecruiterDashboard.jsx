@@ -8,7 +8,7 @@ import Spinner from '../components/Spinner'
 import Toast from '../components/Toast'
 
 const JOB_TYPES = ['Full-time', 'Part-time', 'Contract', 'Internship', 'Remote']
-const blankJob = () => ({ title: '', company: '', location: '', type: 'Full-time', salary: '', description: '' })
+const blankJob = () => ({ title: '', company: '', location: '', type: 'Full-time', salary: '', currency: 'INR', description: '' })
 
 export default function RecruiterDashboard() {
   const { user, logout } = useAuth()
@@ -42,8 +42,8 @@ export default function RecruiterDashboard() {
   const postJob = async e => {
     e.preventDefault()
     setError(null)
-    if (!newJob.title || !newJob.company || !newJob.description) {
-      setError('Title, company and description are required.'); return
+    if (!newJob.title || !newJob.company || !newJob.location || !newJob.description) {
+      setError('Title, company, location and description are required.'); return
     }
     setLoading(true)
     try {
@@ -133,11 +133,11 @@ export default function RecruiterDashboard() {
                     <tr key={job.id}>
                       <td>{job.id}</td>
                       <td><strong>{job.title}</strong></td>
-                      <td>{job.company}</td>
+                      <td style={{ whiteSpace: 'nowrap' }}>{job.company}</td>
                       <td>{job.location}</td>
-                      <td><span className={`badge ${badgeClass(job.type)}`}>{job.type}</span></td>
-                      <td>{formatSalary(job.salary, job.currency)}</td>
-                      <td>{job.posted_date}</td>
+                      <td style={{ whiteSpace: 'nowrap' }}><span className={`badge ${badgeClass(job.type)}`}>{job.type}</span></td>
+                      <td style={{ whiteSpace: 'nowrap' }}>{formatSalary(job.salary, job.currency)}</td>
+                      <td style={{ whiteSpace: 'nowrap' }}>{job.posted_date}</td>
                       <td>
                         <div className="actions">
                           <button className="btn btn-ghost btn-sm" title="Applications" onClick={() => viewApplications(job)}>📩</button>
@@ -179,8 +179,8 @@ export default function RecruiterDashboard() {
                 </div>
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Location</label>
-                    <input type="text" className="form-control" value={newJob.location} onChange={updNew('location')} placeholder="City, State or Remote" />
+                    <label>Location <span style={{ color: 'var(--danger)' }}>*</span></label>
+                    <input type="text" className="form-control" value={newJob.location} onChange={updNew('location')} placeholder="e.g. Bengaluru, Karnataka" />
                   </div>
                   <div className="form-group">
                     <label>Employment Type</label>
@@ -189,9 +189,18 @@ export default function RecruiterDashboard() {
                     </select>
                   </div>
                 </div>
-                <div className="form-group">
-                  <label>Annual Salary</label>
-                  <input type="number" className="form-control" value={newJob.salary} onChange={updNew('salary')} placeholder="e.g. 85000" min="0" />
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Annual Salary (₹)</label>
+                    <input type="number" className="form-control" value={newJob.salary} onChange={updNew('salary')} placeholder="e.g. 1200000" min="0" />
+                  </div>
+                  <div className="form-group">
+                    <label>Currency</label>
+                    <select className="form-control" value={newJob.currency} onChange={updNew('currency')}>
+                      <option value="INR">INR (₹)</option>
+                      <option value="USD">USD ($)</option>
+                    </select>
+                  </div>
                 </div>
                 <div className="form-group">
                   <label>Job Description <span style={{ color: 'var(--danger)' }}>*</span></label>
@@ -237,9 +246,18 @@ export default function RecruiterDashboard() {
                     </select>
                   </div>
                 </div>
-                <div className="form-group">
-                  <label>Salary</label>
-                  <input type="number" className="form-control" value={editingJob.salary} onChange={updEdit('salary')} min="0" />
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Annual Salary</label>
+                    <input type="number" className="form-control" value={editingJob.salary} onChange={updEdit('salary')} min="0" />
+                  </div>
+                  <div className="form-group">
+                    <label>Currency</label>
+                    <select className="form-control" value={editingJob.currency || 'INR'} onChange={updEdit('currency')}>
+                      <option value="INR">INR (₹)</option>
+                      <option value="USD">USD ($)</option>
+                    </select>
+                  </div>
                 </div>
                 <div className="form-group">
                   <label>Description</label>
