@@ -117,6 +117,10 @@ h3 { font-size: 1.2rem; }
   color: #fff;
   text-decoration: none;
 }
+.nav-links a.nav-active {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+}
 
 .nav-links .btn-nav {
   background: var(--accent);
@@ -427,7 +431,6 @@ textarea.form-control { resize: vertical; min-height: 90px; }
   padding: 24px;
   cursor: pointer;
   border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
   transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
   display: flex;
   flex-direction: column;
@@ -435,7 +438,6 @@ textarea.form-control { resize: vertical; min-height: 90px; }
 .job-card:hover {
   box-shadow: var(--shadow-lg);
   transform: translateY(-3px);
-  border-top-color: var(--accent-dark);
 }
 
 .job-card-header {
@@ -531,7 +533,6 @@ textarea.form-control { resize: vertical; min-height: 90px; }
   padding: 32px;
   margin-bottom: 20px;
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
 }
 .job-detail-title { font-size: 1.9rem; margin-bottom: 8px; }
 .job-detail-meta {
@@ -896,6 +897,108 @@ textarea.form-control { resize: vertical; min-height: 90px; }
   padding-top: 20px;
   border-top: 1px solid rgba(255,255,255,.06);
 }
+
+/* ── Theme toggle button ──────────────────────────────────────────────────── */
+.theme-toggle {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.85);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all var(--transition);
+  margin-left: 6px;
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+/* ── Dark mode ────────────────────────────────────────────────────────────── */
+body.dark {
+  --bg:         #0f172a;
+  --bg-alt:     #1e293b;
+  --card:       #1e293b;
+  --text:       #f1f5f9;
+  --text-muted: #94a3b8;
+  --muted:      #94a3b8;
+  --border:     #334155;
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.3);
+  --shadow:     0 4px 16px rgba(0,0,0,.5), 0 1px 4px rgba(0,0,0,.3);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,.6), 0 4px 12px rgba(0,0,0,.4);
+  --success-lt: rgba(16,185,129,.15);
+  --danger-lt:  rgba(239,68,68,.15);
+  --accent-light: rgba(99,102,241,.2);
+}
+
+/* Hardcoded-color overrides for dark mode */
+body.dark .form-control {
+  background: #0f172a;
+  color: var(--text);
+  border-color: var(--border);
+}
+body.dark .form-control::placeholder { color: #64748b; }
+
+body.dark .job-desc { color: #94a3b8; }
+body.dark .job-description-body { color: #cbd5e1; background: var(--card); }
+
+body.dark .app-card { background: var(--card); }
+
+body.dark .dashboard-table tr:hover td { background: rgba(255,255,255,.04); }
+body.dark .dashboard-table th { background: #1e293b; }
+
+body.dark .login-wrap {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+}
+
+body.dark .resume-drop-zone:hover  { background: rgba(99,102,241,.12); }
+body.dark .resume-drop-zone.dragging { background: rgba(99,102,241,.18); }
+body.dark .resume-drop-zone.has-file { background: rgba(16,185,129,.1); }
+
+body.dark .badge-fulltime   { background: rgba(21,128,61,.25);   color: #4ade80; }
+body.dark .badge-parttime   { background: rgba(161,98,7,.25);    color: #fbbf24; }
+body.dark .badge-contract   { background: rgba(29,78,216,.25);   color: #60a5fa; }
+body.dark .badge-remote     { background: rgba(124,58,237,.25);  color: #c084fc; }
+body.dark .badge-internship { background: rgba(190,24,93,.25);   color: #f472b6; }
+
+body.dark .alert-info  { background: rgba(59,130,246,.15); color: #93c5fd; }
+body.dark .alert-warn  { background: rgba(245,158,11,.15); color: #fcd34d; }
+
+body.dark .skill-tag {
+  background: rgba(99,102,241,.2);
+  color: #a5b4fc;
+  border-color: rgba(99,102,241,.3);
+}
+
+body.dark .demo-cred-val {
+  background: rgba(99,102,241,.2);
+  color: #a5b4fc;
+}
+
+body.dark .card-header { background: #1e293b; }
+
+body.dark .confidence-indicator.confidence-medium { background: rgba(245,158,11,.2); color: #fcd34d; }
+
+@keyframes fieldPopDark {
+  0%   { background: rgba(99,102,241,.25); }
+  100% { background: var(--card); }
+}
+body.dark .field-populated { animation: fieldPopDark 1s ease; }
+
+body.dark .how-it-works { background: var(--bg-alt); }
+
+body.dark .search-bar input {
+  color: #0f172a;
+  background: rgba(255,255,255,.97);
+}
+body.dark .search-bar input::placeholder { color: #64748b; }
 
 /* ── How It Works section ─────────────────────────────────────────────────── */
 .how-it-works {

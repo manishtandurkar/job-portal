@@ -69,10 +69,13 @@ function handleGet(XmlHandler $handler): void
     // Filter by search query
     $search = strtolower(trim($_GET['search'] ?? ''));
     if ($search !== '') {
-        $jobs = array_values(array_filter($jobs, function ($job) use ($search) {
-            return stripos($job['title'],       $search) !== false
-                || stripos($job['company'],     $search) !== false
-                || stripos($job['description'], $search) !== false;
+        $words = preg_split('/\s+/', $search, -1, PREG_SPLIT_NO_EMPTY);
+        $jobs = array_values(array_filter($jobs, function ($job) use ($words) {
+            $haystack = strtolower($job['title'] . ' ' . $job['company'] . ' ' . $job['description']);
+            foreach ($words as $word) {
+                if (strpos($haystack, $word) === false) return false;
+            }
+            return true;
         }));
     }
 

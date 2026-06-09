@@ -51,13 +51,31 @@
       };
     })
 
-    // Root controller — drives navbar auth state
+    // Root controller — drives navbar auth state + theme
     .controller('AppController', ['AuthService', '$location', function (AuthService, $location) {
       var vm = this;
       vm.auth = AuthService;
 
+      vm.isPath = function (path) {
+        return $location.path() === path || (path === '/jobs' && $location.path().indexOf('/jobs') === 0);
+      };
+
       // Check session on bootstrap
       AuthService.checkAuth();
+
+      vm.isDark = localStorage.getItem('theme') === 'dark';
+      if (vm.isDark) document.body.classList.add('dark');
+
+      vm.toggleTheme = function () {
+        vm.isDark = !vm.isDark;
+        if (vm.isDark) {
+          document.body.classList.add('dark');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          document.body.classList.remove('dark');
+          localStorage.setItem('theme', 'light');
+        }
+      };
 
       vm.logout = function () {
         AuthService.logout().then(function () {

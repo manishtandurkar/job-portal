@@ -60,7 +60,7 @@
               <td>{{ job.company }}</td>
               <td>{{ job.location }}</td>
               <td><span class="badge" ng-class="'badge-' + job.type.toLowerCase().replace('-','').replace(' ','')">{{ job.type }}</span></td>
-              <td>${{ job.salary | number }}</td>
+              <td>{{ job.salary | salaryDisplay:job.currency }}</td>
               <td>{{ job.posted_date }}</td>
               <td>
                 <div class="actions">
@@ -114,8 +114,8 @@
             </div>
 
             <div class="form-group">
-              <label>Annual Salary ($)</label>
-              <input type="number" class="form-control" ng-model="vm.newJob.salary" placeholder="e.g. 85000" min="0">
+              <label>Annual Salary (₹)</label>
+              <input type="number" class="form-control" ng-model="vm.newJob.salary" placeholder="e.g. 2500000" min="0">
             </div>
 
             <div class="form-group">

@@ -15,8 +15,8 @@
       <a href="#!/" class="nav-brand">Job<span>Portal</span></a>
 
       <div class="nav-links">
-        <a href="#!/">Home</a>
-        <a href="#!/jobs">Browse Jobs</a>
+        <a href="#!/" ng-class="{ 'nav-active': app.isPath('/') }">Home</a>
+        <a href="#!/jobs" ng-class="{ 'nav-active': app.isPath('/jobs') }">Browse Jobs</a>
         <a href="data/jobs.xml" target="_blank" title="XML/XSLT feed">XML Feed</a>
 
         <!-- Show dashboard link when logged in -->
@@ -28,6 +28,11 @@
         <a href="#!/login" ng-if="!app.auth.state.loggedIn" class="btn-nav">
           Recruiter Login
         </a>
+
+        <button class="theme-toggle" ng-click="app.toggleTheme()" title="{{ app.isDark ? 'Switch to light mode' : 'Switch to dark mode' }}" aria-label="Toggle dark mode">
+          <span ng-if="app.isDark">☀️</span>
+          <span ng-if="!app.isDark">🌙</span>
+        </button>
       </div>
     </div>
   </nav>

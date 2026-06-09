@@ -188,7 +188,14 @@
       <div class="job-header">
         <div class="job-title"><xsl:value-of select="title"/></div>
         <div class="job-salary">
-          $<xsl:value-of select="format-number(salary, '#,##0')"/>/yr
+          <xsl:choose>
+            <xsl:when test="currency='INR'">
+              &#8377;<xsl:value-of select="format-number(salary div 100000, '#,##0')"/> LPA
+            </xsl:when>
+            <xsl:otherwise>
+              $<xsl:value-of select="format-number(salary, '#,##0')"/>/yr
+            </xsl:otherwise>
+          </xsl:choose>
         </div>
       </div>
       <div class="job-meta">

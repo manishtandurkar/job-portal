@@ -128,7 +128,7 @@
         // ── Helpers ───────────────────────────────────────────────────────────
 
         function blankJob() {
-          return { title: '', company: '', location: '', type: 'Full-time', salary: '', description: '' };
+          return { title: '', company: '', location: '', type: 'Full-time', salary: '', description: '', currency: 'INR' };
         }
 
         function flash(msg) {
